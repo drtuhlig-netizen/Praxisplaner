@@ -40,7 +40,7 @@ nav button.on{background:var(--ac);color:var(--on)}
 .cal{display:flex;overflow-x:auto;margin:10px 0}
 .cal .lanes{overflow:visible;margin:0;flex:1}
 .ax{position:sticky;left:0;z-index:2;background:var(--bg);flex:0 0 44px;font-size:.75rem;color:var(--mu)}
-.ax .sp{height:28px}.lane h3{height:28px;box-sizing:border-box;overflow:hidden;white-space:nowrap}
+.ax .sp{height:80px}.lane h3{height:28px;box-sizing:border-box;overflow:hidden;white-space:nowrap}
 .lb{position:relative}.hl{position:absolute;right:4px}
 .ev{position:absolute;color:var(--tx);border-radius:6px;padding:1px 4px;font-size:.78rem;line-height:1.25;overflow:hidden;cursor:pointer;box-sizing:border-box;border:2px solid;word-break:break-word}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:4px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -64,7 +64,7 @@ nav button.on{background:var(--ac);color:var(--on)}
 :root[data-theme="dark"]{--cr:rgba(236,206,120,.24);--rf:rgba(246,150,175,.26);--vc:rgba(111,191,148,.3)}
 .ud{position:absolute;left:0;right:0;pointer-events:none}.ud.d{background:var(--cr)}.ud.r{background:var(--rf)}
 .ud.v{background:var(--vc);display:flex;align-items:flex-start;justify-content:center;font-size:.75rem;color:var(--mu);padding-top:4px}
-.wk .lanes{grid-auto-columns:minmax(92px,1fr)}.wk .lane h3,.wk .lane .lb{cursor:default}.wk .ev{cursor:default}
+.wk .lanes{grid-auto-columns:minmax(92px,1fr)}.wk .lane h3,.wk .lane .lb{cursor:pointer}.wk .ev{cursor:pointer}
 .pgw{overflow-x:auto;margin:10px 0}
 .pg{display:grid;gap:2px;font-size:.8rem;align-items:stretch;min-width:max-content}
 .ph{text-align:center;font-weight:600;padding:3px 0;line-height:1.15}.ph small{font-weight:400;color:var(--mu)}.ph.t{color:var(--ac)}.ph.we{color:var(--mu)}
@@ -106,6 +106,7 @@ input[type=checkbox]{width:auto;margin:0 5px 0 0}
 .rz.t::after{top:2px}.rz.b::after{bottom:2px}
 @media(pointer:coarse){.rz{height:13px}.rz.t::after{top:4px}.rz.b::after{bottom:4px}}
 .mz.b2{background:linear-gradient(135deg,var(--rfs) 50%,var(--crs) 50%)}
+.dt{height:52px;overflow:hidden;font-size:.65rem;line-height:1.15;color:var(--mu);padding:3px 1px 0;box-sizing:border-box}
 </style></head><body>
 <div id="app"><p style="padding:16px">Praxisplaner wird geladen …<br>Bleibt diese Meldung stehen, läuft die Seite nicht richtig (Adresse prüfen).</p></div><div id="ts"></div>
 <script>
@@ -191,7 +192,7 @@ function addA(){const d=$("ad").value,k=$("ak").value.trim();if(!d||!k)return to
  ed=null;nw=null;day=d;save();render();sync()}
 function editA(i){if(Date.now()<noClick)return;const r=S.a.find(x=>x.id==i);if(!r)return;ed=i;day=r.starts_on;render()}
 function cancelA(){ed=null;nw=null;render()}
-function openNew(w,t){ed=null;nw={w:w||"",t:t||"08:00"};render();setTimeout(()=>{const x=$("ak");if(x)x.focus()},60)}
+function openNew(w,t,d){ed=null;nw={w:w||"",t:t||"08:00",d:d||""};render();setTimeout(()=>{const x=$("ak");if(x)x.focus()},60)}
 function laneClick(ev,lb){if(Date.now()<noClick||drag||(ev.target.closest&&ev.target.closest(".ev")))return;
  const cal=document.querySelector(".cal"),h0=+cal.dataset.h0,pp=+cal.dataset.pp;
  let m=Math.floor((h0*60+(ev.clientY-lb.getBoundingClientRect().top)/pp)/15)*15;m=Math.max(0,Math.min(23*60+45,m));
@@ -236,11 +237,11 @@ const vA=()=>{const t=today(),dd=day||t,all=live("a");
  const lanes=vets().map(p=>({n:p.name,c:col(p.name),L:dayA.filter(a=>a.assignee==p.name),sw:SW[p.name],du:p.id?duty(p.id,dd):null})).concat([{n:"Offen",c:"#6b7a70",L:dayA.filter(a=>!vets().some(p=>p.name==a.assignee))}]);
  const hours=[];for(let h=h0;h<h1;h++)hours.push(h);
  const body=l=>`<div class="lb" onclick="laneClick(event,this)" style="height:${H}px;background:repeating-linear-gradient(to bottom,var(--bd) 0 1px,transparent 1px ${60*PP}px)">${ud(l.du,h0,h1,PP)}<div class="evw" style="right:${l.sw?10:0}px">${pack(l.L.filter(a=>a.starts_at)).map(x=>`<div class="ev" data-id="${x.a.id}" title="${e(x.a.customer)}" style="top:${(x.s-h0*60)*PP}px;height:${Math.max(dm(x.a)*PP,26)}px;left:${x.c*100/x.n}%;width:${100/x.n}%;${tint(col(x.a.assignee))}" onclick="editA('${x.a.id}')"><i class="rz t" data-rz="t"></i><i class="rz b" data-rz="b"></i><b>${rng(x.a)}</b> ${e(x.a.customer)}<br>${e(x.a.place)} ${e(x.a.reason)}</div>`).join("")}</div>${(l.sw||[]).map(q=>`<div class="sw${q.run?" run":""}" title="${e(l.n)}: ${tm(dS+q.s*6e4)}–${q.run?"jetzt":tm(dS+q.f*6e4)}" style="top:${(q.s-h0*60)*PP}px;height:${Math.max((q.f-q.s)*PP,3)}px;background:${l.c};--sc:${l.c}"></div>`).join("")}</div>`;
- return (r||nw?`<div class="mo" onclick="if(event.target==this)cancelA()"><div class="card mc"><h2>${r?"Termin ändern":"Neuer Termin"}</h2><div class="row"><input id="ad" type="date" value="${e(v.starts_on)}"><input id="ah" type="time" value="${e((v.starts_at||"").slice(0,5))}"></div><select id="au">${DUR.map(d=>`<option value="${d[0]}" ${(v.duration_min||60)==d[0]?"selected":""}>Dauer: ${d[1]}</option>`).join("")}</select><input id="ak" placeholder="Kunde / Betrieb" value="${e(v.customer)}"><input id="ao" placeholder="Ort" value="${e(v.place)}"><input id="at" placeholder="Anlass (Tier, Behandlung)" value="${e(v.reason)}"><select id="aw"><option value="">Zuständig: offen</option>${vets().map(p=>`<option ${v.assignee==p.name?"selected":""}>${e(p.name)}</option>`).join("")}</select><button onclick="addA()">${r?"Änderung speichern":"Termin speichern"}</button><button class="g" onclick="cancelA()">Abbrechen</button>${r?`<button class="g" onclick="del('a','${r.id}')">Termin löschen</button>`:""}</div></div>`:"")+
- `<div class="card"><div class="row"><button class="g" onclick="shiftDay(-1)">‹</button><input type="date" value="${dd}" onchange="setDay(this.value)"><button class="g" onclick="shiftDay(1)">›</button></div><button class="g" onclick="setDay(today())">Heute</button></div>`+
+ return apptModal(dd)+
+  `<div class="card"><div class="row"><button class="g" onclick="shiftDay(-1)">‹</button><input type="date" value="${dd}" onchange="setDay(this.value)"><button class="g" onclick="shiftDay(1)">›</button></div><button class="g" onclick="setDay(today())">Heute</button></div>`+
  `<h2>${new Date(dd+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"})}</h2>`+
  (un.length?`<div class="card"><b>Ohne Uhrzeit</b>${un.map(a=>`<div class="ab" data-id="${a.id}" style="${tint(col(a.assignee))};margin-top:6px" onclick="editA('${a.id}')"><b>${e((a.assignee||"offen").split(" ")[0])}:</b> ${e(a.customer)} <small>${e(a.place)} ${e(a.reason)}</small></div>`).join("")}</div>`:"")+
- `<div class="leg">${lanes.map(l=>`<span><i style="background:${l.c}"></i>${e(l.n.split(" ")[0])}</span>`).join("")}${LEGP}</div><p class="mu">Neuer Termin: in eine Spalte klicken bzw. tippen. Termin ändern: Balken antippen. Verschieben: mit der Maus ziehen, auf dem Handy gedrückt halten und ziehen.</p><div class="cal" data-h0="${h0}" data-h1="${h1}" data-pp="${PP}"><div class="ax"><div class="sp"></div><div class="lb" style="height:${H}px">${hours.map(h=>`<div class="hl" style="top:${(h-h0)*60*PP}px">${p2(h)}:00</div>`).join("")}</div></div><div class="lanes">${lanes.map(l=>`<div class="lane" data-n="${l.n=="Offen"?"":e(l.n)}"><h3 onclick="openNew(this.parentNode.dataset.n,'08:00')" style="border-color:${l.c}">${e(l.n.split(" ")[0])} <span class="mu">(${l.L.length})</span></h3>${body(l)}</div>`).join("")}</div></div>`};
+ `<div class="leg">${lanes.map(l=>`<span><i style="background:${l.c}"></i>${e(l.n.split(" ")[0])}</span>`).join("")}${LEGP}</div><p class="mu">Neuer Termin: in eine Spalte klicken bzw. tippen. Termin ändern: Balken antippen. Verschieben: mit der Maus ziehen, auf dem Handy gedrückt halten und ziehen.</p><div class="cal" data-h0="${h0}" data-h1="${h1}" data-pp="${PP}"><div class="ax"><div class="sp"></div><div class="lb" style="height:${H}px">${hours.map(h=>`<div class="hl" style="top:${(h-h0)*60*PP}px">${p2(h)}:00</div>`).join("")}</div></div><div class="lanes">${lanes.map(l=>`<div class="lane" data-n="${l.n=="Offen"?"":e(l.n)}"><h3 onclick="openNew(this.parentNode.dataset.n,'08:00')" style="border-color:${l.c}">${e(l.n.split(" ")[0])} <span class="mu">(${l.L.length})</span></h3><div class="dt">${dutyTxt(l.du)}</div>${body(l)}</div>`).join("")}</div></div>`};
 
 const vZ=()=>{const u=S.sess.user.id,o=live("t").find(x=>x.user_id==u&&!x.ended_at),L=live("t").filter(x=>x.user_id==u).sort((a,b)=>b.started_at.localeCompare(a.started_at)).slice(0,40);
 return `<div class="card"><h2>Arbeitszeit</h2>${o?`<p>Läuft seit ${tm(o.started_at)} (${fh(Date.now()-new Date(o.started_at))})</p><button onclick="stamp()">Gehen</button>`:`<button onclick="stamp()">Kommen</button>`}<p class="mu">Dieser Monat: ${month(u)}</p></div>`+
@@ -262,7 +263,7 @@ function render(){if((drag&&drag.on)||(zd&&zd.on)||(rs&&rs.on))return;const fv={
  if(!tabs.some(t=>t[0]==tab))tab="a";
  const s=st=="sync"?"Synchronisiere…":st=="auth"?"Bitte neu anmelden":(!navigator.onLine||st=="offline")?"Offline":"Synchronisiert",n=pend();
  A.style.maxWidth=(tab=="a"||tab=="v"||tab=="e")?"1100px":"";
- A.innerHTML=`<header class="hdr"><span class="lg"><img src="${LOGO}" alt="Tierarztpraxis Dr.med.vet. Thomas Uhlig"></span><button class="g" onclick="logout()">Abmelden</button></header>${r=="staff"?clk():""}<div class="bar"><span><b>${e(m.name)}</b> · ${s}${n?" · "+n+" offen":""}</span>${st=="auth"?`<button onclick="relogin()">Anmelden</button>`:`<button class="g" onclick="sync()">Abgleichen</button>`}</div><nav>${tabs.map(t=>`<button class="${t[0]==tab?"on":""}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join("")}</nav>`+({a:vA,z:vZ,v:vV,x:vX,c:vC,e:vE}[tab])()+`<p class="mu" style="text-align:center;margin:20px 0 6px">App-Version 15</p>`;for(const i in fv){const x=$(i);if(x)x.value=fv[i]}for(const i in fc){const x=$("pw"+i);if(x)x.checked=fc[i]}}
+ A.innerHTML=`<header class="hdr"><span class="lg"><img src="${LOGO}" alt="Tierarztpraxis Dr.med.vet. Thomas Uhlig"></span><button class="g" onclick="logout()">Abmelden</button></header>${r=="staff"?clk():""}<div class="bar"><span><b>${e(m.name)}</b> · ${s}${n?" · "+n+" offen":""}</span>${st=="auth"?`<button onclick="relogin()">Anmelden</button>`:`<button class="g" onclick="sync()">Abgleichen</button>`}</div><nav>${tabs.map(t=>`<button class="${t[0]==tab?"on":""}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join("")}</nav>`+({a:vA,z:vZ,v:vV,x:vX,c:vC,e:vE}[tab])()+`<p class="mu" style="text-align:center;margin:20px 0 6px">App-Version 16</p>`;for(const i in fv){const x=$(i);if(x)x.value=fv[i]}for(const i in fc){const x=$("pw"+i);if(x)x.checked=fc[i]}}
 
 
 /* ---- Zeiterfassung: Stempelleiste, Bearbeitung, Monatsabschluss ---- */
@@ -385,11 +386,11 @@ function vWeek(){const m=me(),t=today(),mon=wStart(day||t),ds=[0,1,2,3,4,5,6].ma
  let h0=6,h1=20;all.forEach(a=>{h0=Math.min(h0,Math.floor(tmin(a)/60));h1=Math.max(h1,Math.ceil((tmin(a)+dm(a))/60))});h1=Math.min(h1,24);
  const PP=1.2,H=(h1-h0)*60*PP,hours=[];for(let h=h0;h<h1;h++)hours.push(h);
  const lanes=ds.map((d,i)=>{const L=all.filter(a=>a.starts_on==d).sort((x,y)=>x.starts_at.localeCompare(y.starts_at));
-  return `<div class="lane"><h3 style="border-color:${d==t?"var(--ac)":"var(--bd)"}${d==t?";color:var(--ac)":""}">${WD[i]} ${d.slice(8)}.${d.slice(5,7)}.</h3><div class="lb" style="height:${H}px;background:repeating-linear-gradient(to bottom,var(--bd) 0 1px,transparent 1px ${60*PP}px)">${ud(duty(m.id,d),h0,h1,PP)}<div class="evw" style="right:0">${pack(L).map(x=>`<div class="ev" style="top:${(x.s-h0*60)*PP}px;height:${Math.max(dm(x.a)*PP,26)}px;left:${x.c*100/x.n}%;width:${100/x.n}%;${tint(col(m.name))}"><b>${rng(x.a)}</b> ${e(x.a.customer)}<br>${e(x.a.place)} ${e(x.a.reason)}</div>`).join("")}</div></div></div>`}).join("");
- return `<div class="card"><div class="row"><button class="g" onclick="shiftDay(-7)">‹</button><input type="date" value="${day||t}" onchange="setDay(this.value)"><button class="g" onclick="shiftDay(7)">›</button></div><button class="g" onclick="setDay(today())">Diese Woche</button></div>`+
+  return `<div class="lane"><h3 onclick="openNew('${e(m.name)}','08:00','${d}')" style="border-color:${d==t?"var(--ac)":"var(--bd)"}${d==t?";color:var(--ac)":""}">${WD[i]} ${d.slice(8)}.${d.slice(5,7)}.</h3><div class="dt">${dutyTxt(duty(m.id,d))}</div><div class="lb" onclick="wkClick(event,this,'${d}')" style="height:${H}px;background:repeating-linear-gradient(to bottom,var(--bd) 0 1px,transparent 1px ${60*PP}px)">${ud(duty(m.id,d),h0,h1,PP)}<div class="evw" style="right:0">${pack(L).map(x=>`<div class="ev" onclick="editA('${x.a.id}')" style="top:${(x.s-h0*60)*PP}px;height:${Math.max(dm(x.a)*PP,26)}px;left:${x.c*100/x.n}%;width:${100/x.n}%;${tint(col(m.name))}"><b>${rng(x.a)}</b> ${e(x.a.customer)}<br>${e(x.a.place)} ${e(x.a.reason)}</div>`).join("")}</div></div></div>`}).join("");
+ return apptModal(day||t)+`<div class="card"><div class="row"><button class="g" onclick="shiftDay(-7)">‹</button><input type="date" value="${day||t}" onchange="setDay(this.value)"><button class="g" onclick="shiftDay(7)">›</button></div><button class="g" onclick="setDay(today())">Diese Woche</button></div>`+
  `<h2>KW ${kw(mon)} · ${fd(mon)} – ${fd(ds[6])}</h2>`+
- (un.length?`<div class="card"><b>Ohne Uhrzeit</b>${un.map(a=>`<div class="ab" style="${tint(col(a.assignee))};margin-top:6px"><b>${fd(a.starts_on)}</b> ${e(a.customer)} <small>${e(a.place)} ${e(a.reason)}</small></div>`).join("")}</div>`:"")+
- `<div class="leg">${LEGU}</div><div class="cal wk"><div class="ax"><div class="sp"></div><div class="lb" style="height:${H}px">${hours.map(h=>`<div class="hl" style="top:${(h-h0)*60*PP}px">${p2(h)}:00</div>`).join("")}</div></div><div class="lanes">${lanes}</div></div>`}
+ (un.length?`<div class="card"><b>Ohne Uhrzeit</b>${un.map(a=>`<div class="ab" onclick="editA('${a.id}')" style="${tint(col(a.assignee))};margin-top:6px"><b>${fd(a.starts_on)}</b> ${e(a.customer)} <small>${e(a.place)} ${e(a.reason)}</small></div>`).join("")}</div>`:"")+
+ `<p class="mu">Neuer Termin: in den Tag klicken bzw. tippen. Termin ändern: Termin antippen.</p><div class="leg">${LEGU}</div><div class="cal wk" data-h0="${h0}" data-pp="${PP}"><div class="ax"><div class="sp"></div><div class="lb" style="height:${H}px">${hours.map(h=>`<div class="hl" style="top:${(h-h0)*60*PP}px">${p2(h)}:00</div>`).join("")}</div></div><div class="lanes">${lanes}</div></div>`}
 
 /* Dienst-Urlaub: Woche, Monat, Jahr, Urlaub */
 const ppl=()=>vets().filter(p=>p.id);
@@ -434,9 +435,8 @@ function openDay(u,d){if(!me()||me().role!="admin")return;
   const wd=isoWd(d),P=S.prof.find(p=>p.id==u);
   /* Samstag/Sonntag einer Mitarbeiterin ohne Eintrag: Vorlage Ruf 0-7:30, Dienst 7:30-12:30, Ruf 12:30-0 */
   if(wd>=6&&P&&P.role=="staff"&&!onVac(u,d)&&!live("q").some(r=>r.user_id==u&&r.day==d&&r.kind!="vac")&&!live("p").some(r=>r.user_id==u&&r.weekday==wd)){
-   S.q.push(qrow(u,d,"ruf","00:00","07:30"),qrow(u,d,"dienst","07:30","12:30"),qrow(u,d,"ruf","12:30","00:00"));let ex="";
-   if(wd==6){const f=addD(d,-1);if(!onVac(u,f)&&!ovr(u,f,"ruf").length){S.q.push(qrow(u,f,"ruf","18:00","00:00"));ex=" Freitag: Ruf ab 18:00."}}
-   if(wd==7){const nx=addD(d,1);if(!onVac(u,nx)&&!ovr(u,nx,"ruf").length){S.q.push(qrow(u,nx,"ruf","00:00","07:30"));live("p").filter(r=>r.user_id==u&&r.weekday==1&&r.kind=="ruf").forEach(r=>S.q.push(qrow(u,nx,"ruf",hhm(r.from_time),hhm(r.to_time))));ex=" Montag: Ruf bis 7:30."}}
+   S.q.push(qrow(u,d,"ruf","00:00","07:30"),qrow(u,d,"dienst","07:30","12:30"),qrow(u,d,"ruf","12:30",wd==7?"07:30":"00:00"));let ex=wd==7?" Ruf läuft bis Montag 7:30.":"";
+   if(wd==6){const f=addD(d,-1);if(!onVac(u,f)&&!ovr(u,f,"ruf").length){S.q.push(qrow(u,f,"ruf","18:00","00:00"));ex+=" Freitag: Ruf ab 18:00."}}
    save();render();sync();toast("Wochenende eingetragen: Ruf bis 7:30, Dienst 7:30–12:30, Ruf ab 12:30."+ex+" Zum Ändern nochmal antippen.");return}
   dy={u,d};render()}
 function closeDay(){dy=null;render()}
@@ -623,6 +623,22 @@ const quotaCard=()=>{const y=qYear();
    `<button style="margin-top:10px" onclick="carryOver()">Resturlaub ${y} ins Jahr ${y+1} übertragen</button><p class="mu">Anspruch und Übertrag in Tagen (auch halbe). „Genommen“ zählt eingetragenen und genehmigten Urlaub an Werktagen Mo–Fr ohne gesetzliche Feiertage in Sachsen. Rest = Anspruch + Übertrag − Genommen. Beim Übertragen wird der Rest des angezeigten Jahres als Übertrag ins Folgejahr geschrieben (nie unter 0); der Anspruch fürs neue Jahr wird vom alten übernommen, falls noch keiner eingetragen ist.</p></div>`};
 const myQuota=()=>{const y=new Date().getFullYear(),q=quota(me().id,y);if(!q.has)return"";
   return `<div class="card"><h2>Mein Urlaub ${y}</h2><div class="zz h"><span>Anspruch</span><span>Übertrag</span><span>Genommen</span><span>Rest</span><span></span></div><div class="zz"><span>${nf(q.d)}</span><span>${nf(q.c)}</span><span>${nf(q.g)}</span><b>${nf(q.rest)}</b><span></span></div><p class="mu">Tage Mo–Fr ohne gesetzliche Feiertage; genehmigter Urlaub zählt als genommen.</p></div>`};
+
+const apptModal=dd=>{const r=ed?S.a.find(x=>x.id==ed):null;if(!r&&!nw)return"";const stf=me().role=="staff",
+  v=r||{starts_on:(nw&&nw.d)||dd,starts_at:nw?nw.t:"08:00",duration_min:60,customer:"",place:"",reason:"",assignee:nw?nw.w:""};
+  return `<div class="mo" onclick="if(event.target==this)cancelA()"><div class="card mc"><h2>${r?"Termin ändern":"Neuer Termin"}</h2><div class="row"><input id="ad" type="date" value="${e(v.starts_on)}"><input id="ah" type="time" value="${e((v.starts_at||"").slice(0,5))}"></div><select id="au">${DUR.map(d=>`<option value="${d[0]}" ${(v.duration_min||60)==d[0]?"selected":""}>Dauer: ${d[1]}</option>`).join("")}</select><input id="ak" placeholder="Kunde / Betrieb" value="${e(v.customer)}"><input id="ao" placeholder="Ort" value="${e(v.place)}"><input id="at" placeholder="Anlass (Tier, Behandlung)" value="${e(v.reason)}">${stf?`<select id="aw"><option selected>${e(me().name)}</option></select>`:`<select id="aw"><option value="">Zuständig: offen</option>${vets().map(p=>`<option ${v.assignee==p.name?"selected":""}>${e(p.name)}</option>`).join("")}</select>`}<button onclick="addA()">${r?"Änderung speichern":"Termin speichern"}</button><button class="g" onclick="cancelA()">Abbrechen</button>${r?`<button class="g" onclick="del('a','${r.id}')">Termin löschen</button>`:""}</div></div>`};
+function wkClick(ev,lb,d){if(Date.now()<noClick||(ev.target.closest&&ev.target.closest(".ev")))return;const cal=document.querySelector(".cal"),h0=+cal.dataset.h0,pp=+cal.dataset.pp;
+  let m=Math.floor((h0*60+(ev.clientY-lb.getBoundingClientRect().top)/pp)/15)*15;m=Math.max(0,Math.min(23*60+45,m));openNew(me().name,fm(m),d)}
+
+/* Kleine graue Zeile über der Spalte: Dienst, Rufbereitschaft, Pausen (Lücken zwischen zwei Diensten) */
+const tt=m=>(m>=1440?"24:00":fm(m)).replace(/^0(\d)/,"$1");
+function dutyTxt(du){if(!du)return"";if(du.vac)return "Urlaub";
+  const S_=L=>L.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),D=S_(du.dienst),R=S_(du.ruf),L=[];
+  if(D.length)L.push("Dienst "+D.map(i=>tt(i[0])+"–"+tt(i[1])).join(", "));
+  if(R.length)L.push("Ruf "+R.map(i=>tt(i[0])+"–"+tt(i[1])).join(", "));
+  const ps=[];for(let i=1;i<D.length;i++)if(D[i][0]>D[i-1][1])ps.push(tt(D[i-1][1])+"–"+tt(D[i][0]));
+  if(ps.length)L.push("Pause "+ps.join(", "));
+  return L.map(x=>`<div>${x}</div>`).join("")}
 
 /* ---- Termine verschieben (Maus und Finger) ---- */
 const fname=n=>n?n.split(" ")[0]:"Offen";
