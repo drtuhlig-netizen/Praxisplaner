@@ -99,6 +99,12 @@ input[type=checkbox]{width:auto;margin:0 5px 0 0}
 .zg{position:absolute;top:0;bottom:0;background:rgba(230,150,30,.65);min-width:8px;cursor:pointer;z-index:1}
 .zc button{padding:3px 8px;font-size:.78rem;margin:3px 4px 0 0}
 .zz{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:4px;font-size:.85rem;padding:5px 0;border-bottom:1px solid var(--bd)}.zz.h{color:var(--mu);font-size:.78rem}
+
+.rz{position:absolute;left:0;right:0;height:8px;z-index:3;cursor:ns-resize;touch-action:none}
+.rz.t{top:0}.rz.b{bottom:0}
+.rz::after{content:"";position:absolute;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:currentColor;opacity:.35}
+.rz.t::after{top:2px}.rz.b::after{bottom:2px}
+@media(pointer:coarse){.rz{height:13px}.rz.t::after{top:4px}.rz.b::after{bottom:4px}}
 </style></head><body>
 <div id="app"><p style="padding:16px">Praxisplaner wird geladen …<br>Bleibt diese Meldung stehen, läuft die Seite nicht richtig (Adresse prüfen).</p></div><div id="ts"></div>
 <script>
@@ -107,7 +113,7 @@ const LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAS8AAAA8CAYAAAA36zxZAA
 const SB="https://fauckovuribrghtnzoek.supabase.co",KEY="sb_publishable_NDlwb7HPyjV9wC5WzvOs7A_5nUD8DTA";
 const TB={a:"appointments",t:"time_entries",v:"vacations",p:"duty_plan",q:"duty_day"};
 const EMPTY=()=>({sess:null,owner:null,prof:[],a:[],t:[],v:[],p:[],q:[],last:{a:"",t:"",v:"",p:"",q:""}});
-let S=EMPTY(),tab="a",msg="",st="",busy=0,day="",ed=null,drag=null,noClick=0,nw=null,mo="",tp="",vw="w",pday="",gp="",yp="",pm=null,dy=null,zd=null;
+let S=EMPTY(),tab="a",msg="",st="",busy=0,day="",ed=null,drag=null,noClick=0,nw=null,mo="",tp="",vw="w",pday="",gp="",yp="",pm=null,dy=null,zd=null,rs=null;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem("pp2")||"{}"))}catch(x){}
 const $=i=>document.getElementById(i);
 const save=()=>{try{localStorage.setItem("pp2",JSON.stringify(S))}catch(x){toast("Speichern nicht möglich")}};
@@ -228,12 +234,12 @@ const vA=()=>{const t=today(),dd=day||t,all=live("a");
  const PP=1.2,H=(h1-h0)*60*PP;
  const lanes=vets().map(p=>({n:p.name,c:col(p.name),L:dayA.filter(a=>a.assignee==p.name),sw:SW[p.name],du:p.id?duty(p.id,dd):null})).concat([{n:"Offen",c:"#6b7a70",L:dayA.filter(a=>!vets().some(p=>p.name==a.assignee))}]);
  const hours=[];for(let h=h0;h<h1;h++)hours.push(h);
- const body=l=>`<div class="lb" onclick="laneClick(event,this)" style="height:${H}px;background:repeating-linear-gradient(to bottom,var(--bd) 0 1px,transparent 1px ${60*PP}px)">${ud(l.du,h0,h1,PP)}<div class="evw" style="right:${l.sw?10:0}px">${pack(l.L.filter(a=>a.starts_at)).map(x=>`<div class="ev" data-id="${x.a.id}" title="${e(x.a.customer)}" style="top:${(x.s-h0*60)*PP}px;height:${Math.max(dm(x.a)*PP,26)}px;left:${x.c*100/x.n}%;width:${100/x.n}%;${tint(col(x.a.assignee))}" onclick="editA('${x.a.id}')"><b>${rng(x.a)}</b> ${e(x.a.customer)}<br>${e(x.a.place)} ${e(x.a.reason)}</div>`).join("")}</div>${(l.sw||[]).map(q=>`<div class="sw${q.run?" run":""}" title="${e(l.n)}: ${tm(dS+q.s*6e4)}–${q.run?"jetzt":tm(dS+q.f*6e4)}" style="top:${(q.s-h0*60)*PP}px;height:${Math.max((q.f-q.s)*PP,3)}px;background:${l.c};--sc:${l.c}"></div>`).join("")}</div>`;
+ const body=l=>`<div class="lb" onclick="laneClick(event,this)" style="height:${H}px;background:repeating-linear-gradient(to bottom,var(--bd) 0 1px,transparent 1px ${60*PP}px)">${ud(l.du,h0,h1,PP)}<div class="evw" style="right:${l.sw?10:0}px">${pack(l.L.filter(a=>a.starts_at)).map(x=>`<div class="ev" data-id="${x.a.id}" title="${e(x.a.customer)}" style="top:${(x.s-h0*60)*PP}px;height:${Math.max(dm(x.a)*PP,26)}px;left:${x.c*100/x.n}%;width:${100/x.n}%;${tint(col(x.a.assignee))}" onclick="editA('${x.a.id}')"><i class="rz t" data-rz="t"></i><i class="rz b" data-rz="b"></i><b>${rng(x.a)}</b> ${e(x.a.customer)}<br>${e(x.a.place)} ${e(x.a.reason)}</div>`).join("")}</div>${(l.sw||[]).map(q=>`<div class="sw${q.run?" run":""}" title="${e(l.n)}: ${tm(dS+q.s*6e4)}–${q.run?"jetzt":tm(dS+q.f*6e4)}" style="top:${(q.s-h0*60)*PP}px;height:${Math.max((q.f-q.s)*PP,3)}px;background:${l.c};--sc:${l.c}"></div>`).join("")}</div>`;
  return (r||nw?`<div class="mo" onclick="if(event.target==this)cancelA()"><div class="card mc"><h2>${r?"Termin ändern":"Neuer Termin"}</h2><div class="row"><input id="ad" type="date" value="${e(v.starts_on)}"><input id="ah" type="time" value="${e((v.starts_at||"").slice(0,5))}"></div><select id="au">${DUR.map(d=>`<option value="${d[0]}" ${(v.duration_min||60)==d[0]?"selected":""}>Dauer: ${d[1]}</option>`).join("")}</select><input id="ak" placeholder="Kunde / Betrieb" value="${e(v.customer)}"><input id="ao" placeholder="Ort" value="${e(v.place)}"><input id="at" placeholder="Anlass (Tier, Behandlung)" value="${e(v.reason)}"><select id="aw"><option value="">Zuständig: offen</option>${vets().map(p=>`<option ${v.assignee==p.name?"selected":""}>${e(p.name)}</option>`).join("")}</select><button onclick="addA()">${r?"Änderung speichern":"Termin speichern"}</button><button class="g" onclick="cancelA()">Abbrechen</button>${r?`<button class="g" onclick="del('a','${r.id}')">Termin löschen</button>`:""}</div></div>`:"")+
  `<div class="card"><div class="row"><button class="g" onclick="shiftDay(-1)">‹</button><input type="date" value="${dd}" onchange="setDay(this.value)"><button class="g" onclick="shiftDay(1)">›</button></div><button class="g" onclick="setDay(today())">Heute</button></div>`+
  `<h2>${new Date(dd+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"})}</h2>`+
  (un.length?`<div class="card"><b>Ohne Uhrzeit</b>${un.map(a=>`<div class="ab" data-id="${a.id}" style="${tint(col(a.assignee))};margin-top:6px" onclick="editA('${a.id}')"><b>${e((a.assignee||"offen").split(" ")[0])}:</b> ${e(a.customer)} <small>${e(a.place)} ${e(a.reason)}</small></div>`).join("")}</div>`:"")+
- `<div class="leg">${lanes.map(l=>`<span><i style="background:${l.c}"></i>${e(l.n.split(" ")[0])}</span>`).join("")}${LEGP}</div><p class="mu">Neuer Termin: in eine Spalte klicken bzw. tippen. Termin ändern: Balken antippen. Verschieben: mit der Maus ziehen, auf dem Handy gedrückt halten und ziehen.</p><div class="cal" data-h0="${h0}" data-pp="${PP}"><div class="ax"><div class="sp"></div><div class="lb" style="height:${H}px">${hours.map(h=>`<div class="hl" style="top:${(h-h0)*60*PP}px">${p2(h)}:00</div>`).join("")}</div></div><div class="lanes">${lanes.map(l=>`<div class="lane" data-n="${l.n=="Offen"?"":e(l.n)}"><h3 onclick="openNew(this.parentNode.dataset.n,'08:00')" style="border-color:${l.c}">${e(l.n.split(" ")[0])} <span class="mu">(${l.L.length})</span></h3>${body(l)}</div>`).join("")}</div></div>`};
+ `<div class="leg">${lanes.map(l=>`<span><i style="background:${l.c}"></i>${e(l.n.split(" ")[0])}</span>`).join("")}${LEGP}</div><p class="mu">Neuer Termin: in eine Spalte klicken bzw. tippen. Termin ändern: Balken antippen. Verschieben: mit der Maus ziehen, auf dem Handy gedrückt halten und ziehen.</p><div class="cal" data-h0="${h0}" data-h1="${h1}" data-pp="${PP}"><div class="ax"><div class="sp"></div><div class="lb" style="height:${H}px">${hours.map(h=>`<div class="hl" style="top:${(h-h0)*60*PP}px">${p2(h)}:00</div>`).join("")}</div></div><div class="lanes">${lanes.map(l=>`<div class="lane" data-n="${l.n=="Offen"?"":e(l.n)}"><h3 onclick="openNew(this.parentNode.dataset.n,'08:00')" style="border-color:${l.c}">${e(l.n.split(" ")[0])} <span class="mu">(${l.L.length})</span></h3>${body(l)}</div>`).join("")}</div></div>`};
 
 const vZ=()=>{const u=S.sess.user.id,o=live("t").find(x=>x.user_id==u&&!x.ended_at),L=live("t").filter(x=>x.user_id==u).sort((a,b)=>b.started_at.localeCompare(a.started_at)).slice(0,40);
 return `<div class="card"><h2>Arbeitszeit</h2>${o?`<p>Läuft seit ${tm(o.started_at)} (${fh(Date.now()-new Date(o.started_at))})</p><button onclick="stamp()">Gehen</button>`:`<button onclick="stamp()">Kommen</button>`}<p class="mu">Dieser Monat: ${month(u)}</p></div>`+
@@ -249,13 +255,13 @@ return `<h2>Offene Urlaubsanträge</h2>`+(op.map(x=>`<div class="card item"><div
 
 const vC=()=>`<div class="card"><h2>Passwort ändern</h2><input id="pw1" type="password" autocomplete="new-password" placeholder="Neues Passwort (mind. 8 Zeichen)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Passwort wiederholen"><button onclick="chPw()">Passwort ändern</button><p class="mu">Angemeldet als ${e(me().name)}. Dafür ist Internet nötig.</p></div>`;
 
-function render(){if((drag&&drag.on)||(zd&&zd.on))return;const fv={},fc={};["ad","ah","au","ak","ao","at","aw","qu","qk","qa","qb","xdm","xda","xdb","xrm","xra","xrb","xvs","xvt"].forEach(i=>{const x=$(i);if(x)fv[i]=x.value});for(let i=0;i<7;i++){const x=$("pw"+i);if(x)fc[i]=x.checked}const A=$("app"),m=me();A.style.maxWidth="";
+function render(){if((drag&&drag.on)||(zd&&zd.on)||(rs&&rs.on))return;const fv={},fc={};["ad","ah","au","ak","ao","at","aw","qu","qk","qa","qb","xdm","xda","xdb","xda2","xdb2","xrm","xra","xrb","xra2","xrb2","xvs","xvt","qd"].forEach(i=>{const x=$(i);if(x)fv[i]=x.value});for(let i=0;i<7;i++){const x=$("pw"+i);if(x)fc[i]=x.checked}const A=$("app"),m=me();A.style.maxWidth="";
  if(!m){A.innerHTML=`<div class="card"><div class="lg big"><img src="${LOGO}" alt="Tierarztpraxis Dr.med.vet. Thomas Uhlig"></div><h1>Praxisplaner</h1><label>E-Mail<input id="le" type="email" autocomplete="username" onkeydown="if(event.key=='Enter')login()"></label><label>Passwort<input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()"></label><button onclick="login()">Anmelden</button><p class="er">${e(msg)}</p>${pend()?`<p class="mu">${pend()} ungesendete Änderung(en) auf diesem Gerät werden nach der Anmeldung abgeglichen.</p>`:""}</div>`;return}
  const r=m.role,tabs=[["a","Termine"]].concat(r=="praxis"?[]:r=="admin"?[["v","Dienst-Urlaub"]]:[["z","Zeit"],["v","Dienst-Urlaub"]]).concat(r=="admin"?[["x","Verwaltung"],["e","Auswertung"]]:[]).concat([["c","Konto"]]);
  if(!tabs.some(t=>t[0]==tab))tab="a";
  const s=st=="sync"?"Synchronisiere…":st=="auth"?"Bitte neu anmelden":(!navigator.onLine||st=="offline")?"Offline":"Synchronisiert",n=pend();
  A.style.maxWidth=(tab=="a"||tab=="v"||tab=="e")?"1100px":"";
- A.innerHTML=`<header class="hdr"><span class="lg"><img src="${LOGO}" alt="Tierarztpraxis Dr.med.vet. Thomas Uhlig"></span><button class="g" onclick="logout()">Abmelden</button></header>${r=="staff"?clk():""}<div class="bar"><span><b>${e(m.name)}</b> · ${s}${n?" · "+n+" offen":""}</span>${st=="auth"?`<button onclick="relogin()">Anmelden</button>`:`<button class="g" onclick="sync()">Abgleichen</button>`}</div><nav>${tabs.map(t=>`<button class="${t[0]==tab?"on":""}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join("")}</nav>`+({a:vA,z:vZ,v:vV,x:vX,c:vC,e:vE}[tab])()+`<p class="mu" style="text-align:center;margin:20px 0 6px">App-Version 13</p>`;for(const i in fv){const x=$(i);if(x)x.value=fv[i]}for(const i in fc){const x=$("pw"+i);if(x)x.checked=fc[i]}}
+ A.innerHTML=`<header class="hdr"><span class="lg"><img src="${LOGO}" alt="Tierarztpraxis Dr.med.vet. Thomas Uhlig"></span><button class="g" onclick="logout()">Abmelden</button></header>${r=="staff"?clk():""}<div class="bar"><span><b>${e(m.name)}</b> · ${s}${n?" · "+n+" offen":""}</span>${st=="auth"?`<button onclick="relogin()">Anmelden</button>`:`<button class="g" onclick="sync()">Abgleichen</button>`}</div><nav>${tabs.map(t=>`<button class="${t[0]==tab?"on":""}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join("")}</nav>`+({a:vA,z:vZ,v:vV,x:vX,c:vC,e:vE}[tab])()+`<p class="mu" style="text-align:center;margin:20px 0 6px">App-Version 14</p>`;for(const i in fv){const x=$(i);if(x)x.value=fv[i]}for(const i in fc){const x=$("pw"+i);if(x)x.checked=fc[i]}}
 
 
 /* ---- Zeiterfassung: Stempelleiste, Bearbeitung, Monatsabschluss ---- */
@@ -286,7 +292,7 @@ const vE=()=>{const n=new Date(),cur=n.getFullYear()+"-"+p2(n.getMonth()+1);if(!
  (E.map(x=>`<div class="trow"><input type="datetime-local" value="${loc(x.started_at)}" onchange="editT('${x.id}','s',this.value)"><input type="datetime-local" value="${x.ended_at?loc(x.ended_at):""}" onchange="editT('${x.id}','e',this.value)"><div class="item"><span class="mu">${x.ended_at?fh(Date.parse(x.ended_at)-Date.parse(x.started_at)):"läuft noch"}</span><button class="g" onclick="delT('${x.id}')">Löschen</button></div></div>`).join("")||`<p class="mu">Keine Einträge in diesem Monat.</p>`)+
  `<button class="g" onclick="addT()">+ Eintrag hinzufügen</button></div><div class="card"><h2>Monatsabschluss ${e(mname(mo))}</h2>`+
  (R.map(o=>`<div class="item"><span>${e(o.p.name)}</span><b>${o.days} Tage · ${fh(o.tot)}</b></div>${o.open?`<p class="er">${o.open} Eintrag ohne Ende (bitte oben korrigieren)</p>`:""}`).join("")||`<p class="mu">Keine Daten.</p>`)+
- `<div class="row" style="margin-top:10px"><button onclick="exportPdf()">Als PDF</button><button onclick="exportXlsx()">Als Excel</button></div><p class="mu">Der Monat wird oben bei „Zeiten bearbeiten“ eingestellt.</p></div>`+stripCard()+zzCard()};
+ `<div class="row" style="margin-top:10px"><button onclick="exportPdf()">Alle als PDF</button><button onclick="exportXlsx()">Alle als Excel</button><button onclick="exT('docx')">Alle als Word</button></div>${perP("T")}<p class="mu">Der Monat wird oben bei „Zeiten bearbeiten“ eingestellt.</p></div>`+stripCard()+zzCard()};
 
 /* PDF (eigener Minimal-Generator, Schrift Helvetica) */
 function pdfBytes(rows){const L1=t=>String(t).replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[^\x00-\xff]/g,"?").replace(/[\\()]/g,m=>"\\"+m);
@@ -300,7 +306,7 @@ function pdfBytes(rows){const L1=t=>String(t).replace(/[–—]/g,"-").replace(/
  let out="%PDF-1.4\n";const off=[];for(let i=1;i<o.length;i++){off[i]=out.length;out+=i+" 0 obj\n"+o[i]+"\nendobj\n"}
  const xr=out.length;out+=`xref\n0 ${o.length}\n0000000000 65535 f \n`+off.slice(1).map(v=>String(v).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${o.length} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
  return Uint8Array.from(out,ch=>ch.charCodeAt(0))}
-function buildPdf(){const R=report(mo),rows=[],C=[50,260,340,440],D=[50,160,250,340];
+function buildPdf(only){const R=report(mo).filter(o=>!only||o.p.id==only),rows=[],C=[50,260,340,440],D=[50,160,250,340];
  rows.push({x:[50],c:["Arbeitszeiten "+mname(mo)],b:1,s:16,lh:26});
  rows.push({x:[50],c:["Zusammenfassung"],b:1,s:12,lh:22});
  rows.push({x:C,c:["Name","Tage","Stunden","Dezimal"],b:1,lh:16});
@@ -359,7 +365,7 @@ function starts(u,d){const o={dienst:[],ruf:[]};if(isStaff()&&u!=me().id)return 
   return o}
 function duty(u,d){const o={dienst:[],ruf:[],vac:onVac(u,d)};if(o.vac)return o;
   const t=starts(u,d);["dienst","ruf"].forEach(k=>t[k].forEach(([a,b])=>o[k].push(b>a?[a,b]:[a,1440])));
-  const pd=addD(d,-1);if(!onVac(u,pd)){const p=starts(u,pd);["dienst","ruf"].forEach(k=>p[k].forEach(([a,b])=>{if(b<=a&&b>0)o[k].push([0,b])}))}
+  const pd=addD(d,-1);if(!onVac(u,pd)){const p=starts(u,pd);["dienst","ruf"].forEach(k=>{if(ovr(u,d,k).length)return;p[k].forEach(([a,b])=>{if(b<=a&&b>0)o[k].push([0,b])})})}
   return o}
 const dst=(u,d)=>{const o=duty(u,d);return o.vac?"v":o.dienst.length&&o.ruf.length?"b":o.dienst.length?"d":o.ruf.length?"r":""};
 const ud=(du,h0,h1,PP)=>{if(!du)return"";if(du.vac)return `<div class="ud v" style="top:0;bottom:0"><span>Urlaub</span></div>`;
@@ -400,15 +406,22 @@ function pYear(){const t=today(),y=+panc().slice(0,4),P=ppl();if(!P.some(p=>p.id
 const planCard=()=>{const P=ppl();if(!P.some(p=>p.id==gp))gp=(P[0]||{}).id||"";
  const R=live("p").filter(r=>r.user_id==gp).sort((a,b)=>a.weekday-b.weekday||String(a.from_time).localeCompare(String(b.from_time)));
  return `<div class="card"><h2>Grundplan festlegen</h2><select onchange="gp=this.value;render()">${P.map(p=>`<option value="${p.id}" ${p.id==gp?"selected":""}>${e(p.name)}</option>`).join("")}</select>`+
- (R.map(r=>`<div class="item" style="margin:6px 0"><span><b>${WD[r.weekday-1]}</b> · ${r.kind=="ruf"?"Rufbereitschaft":"Dienst"} ${hhm(r.from_time)}–${hhm(r.to_time)}${hmin(r.to_time)<=hmin(r.from_time)?" (bis Folgetag)":""}</span><button class="g" onclick="del('p','${r.id}')">✕</button></div>`).join("")||`<p class="mu">Noch kein Grundplan.</p>`)+
- `<button onclick="openPm()">+ Dienst / Rufbereitschaft</button><p class="mu">Der Grundplan wiederholt sich jede Woche automatisch, das ganze Jahr. An Tagen mit genehmigtem Urlaub entfällt er.</p></div>`};
-const planModal=()=>`<div class="mo" onclick="if(event.target==this)closePm()"><div class="card mc"><h2>Dienst / Rufbereitschaft</h2><label>Person<select id="qu">${ppl().map(p=>`<option value="${p.id}" ${p.id==(pm.u||gp)?"selected":""}>${e(p.name)}</option>`).join("")}</select></label><label>Art<select id="qk"><option value="dienst">Dienst</option><option value="ruf">Rufbereitschaft</option></select></label><div class="wd">${WD.map((n,i)=>`<label><input type="checkbox" id="pw${i}" ${i<5?"checked":""}>${n}</label>`).join("")}</div><div class="row"><label>von<input id="qa" type="time" value="08:00"></label><label>bis<input id="qb" type="time" value="17:00"></label></div><p class="mu">Liegt „bis“ vor „von“ (z. B. 17:00 bis 08:00), läuft die Zeit über Nacht in den Folgetag.</p><button onclick="savePm()">Speichern</button><button class="g" onclick="closePm()">Abbrechen</button></div></div>`;
+ (R.map(r=>`<div class="item" style="margin:6px 0"><span class="cp" style="flex:1;padding:4px" onclick="openPmE('${r.id}')"><b>${WD[r.weekday-1]}</b> · ${r.kind=="ruf"?"Rufbereitschaft":"Dienst"} ${hhm(r.from_time)}–${hhm(r.to_time)}${hmin(r.to_time)<=hmin(r.from_time)?" (bis Folgetag)":""}</span><button class="g" onclick="del('p','${r.id}')">✕</button></div>`).join("")||`<p class="mu">Noch kein Grundplan.</p>`)+
+ `<button onclick="openPm()">+ Dienst / Rufbereitschaft</button><p class="mu">Eintrag antippen = ändern. Der Grundplan wiederholt sich jede Woche automatisch, das ganze Jahr. An Tagen mit genehmigtem Urlaub entfällt er.</p></div>`};
+const planModal=()=>{const r=pm.id?S.p.find(x=>x.id==pm.id):null;if(pm.id&&!r)return"";
+  const k=r?(r.kind=="ruf"?"ruf":"dienst"):"dienst",ps=r?r.user_id:(pm.u||gp);
+  return `<div class="mo" onclick="if(event.target==this)closePm()"><div class="card mc"><h2>${r?"Grundplan-Eintrag ändern":"Dienst / Rufbereitschaft"}</h2><label>Person<select id="qu">${ppl().map(p=>`<option value="${p.id}" ${p.id==ps?"selected":""}>${e(p.name)}</option>`).join("")}</select></label><label>Art<select id="qk"><option value="dienst" ${k=="dienst"?"selected":""}>Dienst</option><option value="ruf" ${k=="ruf"?"selected":""}>Rufbereitschaft</option></select></label>`+
+  (r?`<label>Wochentag<select id="qd">${WD.map((n,i)=>`<option value="${i+1}" ${r.weekday==i+1?"selected":""}>${n}</option>`).join("")}</select></label>`:`<div class="wd">${WD.map((n,i)=>`<label><input type="checkbox" id="pw${i}" ${i<5?"checked":""}>${n}</label>`).join("")}</div>`)+
+  `<div class="row"><label>von<input id="qa" type="time" value="${r?hhm(r.from_time):"08:00"}"></label><label>bis<input id="qb" type="time" value="${r?hhm(r.to_time):"17:00"}"></label></div><p class="mu">Liegt „bis“ vor „von“ (z. B. 17:00 bis 08:00), läuft die Zeit über Nacht in den Folgetag.</p><button onclick="savePm()">${r?"Änderung speichern":"Speichern"}</button><button class="g" onclick="closePm()">Abbrechen</button></div></div>`};
 function openPm(){pm={u:gp};render()}
+function openPmE(i){if(!me()||me().role!="admin")return;pm={id:i};render()}
 function closePm(){pm=null;render()}
-function savePm(){if(!me()||me().role!="admin")return;const u=$("qu").value,k=$("qk").value,a=$("qa").value,b=$("qb").value,W=[0,1,2,3,4,5,6].filter(i=>$("pw"+i)&&$("pw"+i).checked);
- if(!u||!a||!b)return toast("Bitte alle Felder ausfüllen");if(!W.length)return toast("Mindestens einen Wochentag wählen");if(a==b)return toast("Von und bis dürfen nicht gleich sein");
- W.forEach(i=>S.p.push({id:uid(),user_id:u,kind:k,weekday:i+1,from_time:a+":00",to_time:b+":00",deleted:false,_n:1}));
- gp=u;pm=null;save();render();sync()}
+function savePm(){if(!me()||me().role!="admin")return;const u=$("qu").value,k=$("qk").value,a=$("qa").value,b=$("qb").value;
+  if(!u||!a||!b)return toast("Bitte alle Felder ausfüllen");if(a==b)return toast("Von und bis dürfen nicht gleich sein");
+  if(pm&&pm.id){const r=S.p.find(x=>x.id==pm.id);if(!r)return;r.user_id=u;r.kind=k;r.weekday=+$("qd").value;r.from_time=a+":00";r.to_time=b+":00";mark(r);gp=u;pm=null;save();render();sync();return}
+  const W=[0,1,2,3,4,5,6].filter(i=>$("pw"+i)&&$("pw"+i).checked);if(!W.length)return toast("Mindestens einen Wochentag wählen");
+  W.forEach(i=>S.p.push({id:uid(),user_id:u,kind:k,weekday:i+1,from_time:a+":00",to_time:b+":00",deleted:false,_n:1}));
+  gp=u;pm=null;save();render();sync()}
 function vV(){const adm=me().role=="admin",sub=[["w","Woche"],["m","Monat"],["j","Jahr"],["a","Urlaub"]];
  const nav=`<nav>${sub.map(x=>`<button class="${x[0]==vw?"on":""}" onclick="psub('${x[0]}')">${x[1]}</button>`).join("")}</nav>`;
  if(vw=="a")return nav+vReq();
@@ -416,27 +429,37 @@ function vV(){const adm=me().role=="admin",sub=[["w","Woche"],["m","Monat"],["j"
 
 
 /* ---- Einzeltag-Änderung (nur Thomas): Dienst, Rufbereitschaft, Urlaub für einen Tag ---- */
-function openDay(u,d){if(!me()||me().role!="admin")return;dy={u,d};render()}
+function openDay(u,d){if(!me()||me().role!="admin")return;
+  const wd=isoWd(d),P=S.prof.find(p=>p.id==u);
+  /* Samstag/Sonntag einer Mitarbeiterin ohne Eintrag: Vorlage Ruf 0-7:30, Dienst 7:30-12:30, Ruf 12:30-0 */
+  if(wd>=6&&P&&P.role=="staff"&&!onVac(u,d)&&!live("q").some(r=>r.user_id==u&&r.day==d&&r.kind!="vac")&&!live("p").some(r=>r.user_id==u&&r.weekday==wd)){
+   S.q.push(qrow(u,d,"ruf","00:00","07:30"),qrow(u,d,"dienst","07:30","12:30"),qrow(u,d,"ruf","12:30","00:00"));
+   save();render();sync();toast("Wochenende eingetragen: Ruf bis 7:30, Dienst 7:30–12:30, Ruf ab 12:30. Zum Ändern nochmal antippen.");return}
+  dy={u,d};render()}
 function closeDay(){dy=null;render()}
 const qrow=(u,d,k,a,b)=>({id:uid(),user_id:u,day:d,kind:k,from_time:a?a+":00":null,to_time:b?b+":00":null,deleted:false,_n:1});
 const qmode=(u,d,k)=>{const q=ovr(u,d,k);return q.length?(q[0].from_time?"own":"none"):""};
 function dayModal(){const{u,d}=dy,P=ppl().find(p=>p.id==u)||{name:"?"},wd=isoWd(d);
-  const base=k=>live("p").filter(r=>r.user_id==u&&r.weekday==wd&&(r.kind=="ruf"?"ruf":"dienst")==k);
+  const base=k=>live("p").filter(r=>r.user_id==u&&r.weekday==wd&&(r.kind=="ruf"?"ruf":"dienst")==k).sort((a,b)=>String(a.from_time).localeCompare(String(b.from_time)));
   const bt=k=>base(k).map(r=>hhm(r.from_time)+"–"+hhm(r.to_time)).join(", ")||"keiner";
-  const sel=(k,lab,x,def)=>{const m=qmode(u,d,k),q=ovr(u,d,k)[0],b=base(k)[0],a=hhm((q&&q.from_time)||(b&&b.from_time)||def[0]),z=hhm((q&&q.to_time)||(b&&b.to_time)||def[1]);
-   return `<label>${lab} <span class="mu">(Grundplan: ${e(bt(k))})</span><select id="x${x}m"><option value="" ${m==""?"selected":""}>Wie Grundplan</option><option value="none" ${m=="none"?"selected":""}>Kein ${lab} an diesem Tag</option><option value="own" ${m=="own"?"selected":""}>Eigene Zeit</option></select></label><div class="row"><input id="x${x}a" type="time" value="${a}"><input id="x${x}b" type="time" value="${z}"></div>`};
+  const sel=(k,lab,x,def)=>{const m=qmode(u,d,k),q=ovr(u,d,k).filter(r=>r.from_time).sort((a,b)=>String(a.from_time).localeCompare(String(b.from_time))),src=q.length?q:base(k);
+   const v=i=>src[i]?[hhm(src[i].from_time),hhm(src[i].to_time)]:(i==0?def:["",""]);
+   return `<label>${lab} <span class="mu">(Grundplan: ${e(bt(k))})</span><select id="x${x}m"><option value="" ${m==""?"selected":""}>Wie Grundplan</option><option value="none" ${m=="none"?"selected":""}>Kein ${lab} an diesem Tag</option><option value="own" ${m=="own"?"selected":""}>Eigene Zeit</option></select></label><div class="row"><input id="x${x}a" type="time" value="${v(0)[0]}"><input id="x${x}b" type="time" value="${v(0)[1]}"></div><div class="row"><input id="x${x}a2" type="time" value="${v(1)[0]}"><input id="x${x}b2" type="time" value="${v(1)[1]}"></div><p class="mu">Zweite Zeit (von / bis) ist optional. „bis 00:00“ = bis Mitternacht.</p>`};
   const vr=live("v").find(x=>x.user_id==u&&x.status=="approved"&&x.from_date<=d&&d<=x.to_date),hv=ovr(u,d,"vac").length>0;
   const vac=vr?`<p>Urlaub vom ${fd(vr.from_date)} bis ${fd(vr.to_date)} (mehrtägig eingetragen).</p><button class="g" onclick="delVac('${vr.id}')">Ganzen Urlaubszeitraum löschen</button>`
    :`<label>Urlaub<select id="xvs"><option value="" ${hv?"":"selected"}>Kein Urlaub</option><option value="1" ${hv?"selected":""}>Urlaub</option></select></label><label>Urlaub bis einschließlich (leer = nur dieser Tag)<input id="xvt" type="date" min="${d}"></label>`;
   return `<div class="mo" onclick="if(event.target==this)closeDay()"><div class="card mc"><h2>${e(P.name)} · ${WD[wd-1]} ${fd(d)}</h2><p class="mu">Gilt nur für diesen Tag. Der Grundplan bleibt unverändert.</p>${sel("dienst","Dienst","d",["08:00","17:00"])}${sel("ruf","Rufbereitschaft","r",["17:00","08:00"])}${vac}<button onclick="saveDay()">Speichern</button><button class="g" onclick="closeDay()">Abbrechen</button></div></div>`}
 function saveDay(){const m=me();if(!m||m.role!="admin"||!dy)return;const{u,d}=dy;
-  const rd=x=>({m:$("x"+x+"m").value,a:$("x"+x+"a").value,b:$("x"+x+"b").value});const D=rd("d"),R=rd("r");
-  for(const z of[D,R])if(z.m=="own"&&(!z.a||!z.b||z.a==z.b))return toast("Bitte von und bis prüfen");
+  const rd=x=>{const o={m:$("x"+x+"m").value,iv:[]};
+   for(const sf of["","2"]){const a=$("x"+x+"a"+sf).value,b=$("x"+x+"b"+sf).value;if(o.m=="own"&&(a||b)){if(!a||!b||a==b)return null;o.iv.push([a,b])}}
+   if(o.m=="own"&&!o.iv.length)return null;return o};
+  const D=rd("d"),R=rd("r");if(!D||!R)return toast("Bitte von und bis prüfen");
   const vs=$("xvs")?$("xvs").value:null,vt=$("xvt")?$("xvt").value:"";if(vt&&vt<d)return toast("Urlaubsende liegt vor dem Tag");
   const rm=r=>{if(r._n)S.q=S.q.filter(x=>x!==r);else{r.deleted=true;mark(r)}};
+  const key=L=>L.map(x=>x[0]+"-"+x[1]).sort().join("|");
   [["dienst",D],["ruf",R]].forEach(([k,z])=>{const q=ovr(u,d,k),cur=qmode(u,d,k);
-   const same=z.m==cur&&(z.m!="own"||(q.length==1&&hhm(q[0].from_time)==z.a&&hhm(q[0].to_time)==z.b));if(same)return;
-   q.forEach(rm);if(z.m=="none")S.q.push(qrow(u,d,k));else if(z.m=="own")S.q.push(qrow(u,d,k,z.a,z.b))});
+   const same=z.m==cur&&(z.m!="own"||key(q.map(r=>[hhm(r.from_time),hhm(r.to_time)]))==key(z.iv));if(same)return;
+   q.forEach(rm);if(z.m=="none")S.q.push(qrow(u,d,k));else if(z.m=="own")z.iv.forEach(([a,b])=>S.q.push(qrow(u,d,k,a,b)))});
   if(vs!==null){const has=ovr(u,d,"vac").length>0,range=vt&&vt>d;
    if(vs=="1"&&range){ovr(u,d,"vac").forEach(rm);S.v.push({id:uid(),user_id:u,from_date:d,to_date:vt,note:"",status:"approved",deleted:false,_n:1})}
    else if(vs=="1"&&!has)S.q.push(qrow(u,d,"vac"));
@@ -518,8 +541,8 @@ function reportZ(m){const auto=autoP(),out=[];vets().filter(p=>p.id).forEach(p=>
 function zzCard(){const R=reportZ(mo);
   return `<div class="card"><h2>Zuschlagsauswertung ${e(mname(mo))}</h2><p class="mu">Nur für dich sichtbar. Gesamtstunden plus Stunden zwischen 22:00 und 06:00 Uhr, an Sonntagen und an gesetzlichen Feiertagen (Sachsen).</p><div class="zz h"><span>Name</span><span>Gesamt</span><span>22–06 Uhr</span><span>Sonntag</span><span>Feiertag</span></div>`+
    (R.map(o=>`<div class="zz"><b>${e(o.p.name.split(" ")[0])}</b><span>${hh(o.tot)}</span><span>${hh(o.night)}</span><span>${hh(o.sun)}</span><span>${hh(o.hol)}</span></div>${o.open?`<p class="er">${o.open} Eintrag ohne Ende (zählt nicht mit)</p>`:""}`).join("")||`<p class="mu">Keine Daten.</p>`)+
-   `<div class="row" style="margin-top:10px"><button onclick="exportPdfZ()">Als PDF</button><button onclick="exportXlsxZ()">Als Excel</button></div><p class="mu">Die Kategorien überschneiden sich (eine Stunde an einem Sonntag nachts zählt bei Gesamt, 22–06 Uhr und Sonntag). Jede Stunde wird dem Kalendertag zugeordnet, in dem sie liegt; der Eintrag gehört zum Monat des „Kommens“.</p></div>`}
-function buildPdfZ(){const R=reportZ(mo),rows=[],C=[50,170,225,300,375,450],D=[50,112,160,208,262,318,374,430],auto=autoP();
+   `<div class="row" style="margin-top:10px"><button onclick="exportPdfZ()">Alle als PDF</button><button onclick="exportXlsxZ()">Alle als Excel</button><button onclick="exZ('docx')">Alle als Word</button></div>${perP("Z")}<p class="mu">Die Kategorien überschneiden sich (eine Stunde an einem Sonntag nachts zählt bei Gesamt, 22–06 Uhr und Sonntag). Jede Stunde wird dem Kalendertag zugeordnet, in dem sie liegt; der Eintrag gehört zum Monat des „Kommens“.</p></div>`}
+function buildPdfZ(only){const R=reportZ(mo).filter(o=>!only||o.p.id==only),rows=[],C=[50,170,225,300,375,450],D=[50,112,160,208,262,318,374,430],auto=autoP();
   rows.push({x:[50],c:["Zuschlagsauswertung "+mname(mo)],b:1,s:16,lh:26});
   rows.push({x:[50],c:["Nacht = 22:00-06:00 Uhr, Sonntag, gesetzliche Feiertage Sachsen. Kategorien ueberschneiden sich."],s:9,lh:14});
   rows.push({x:[50],c:["Pausen unter 30 Min automatisch verlaengert: "+(auto?"ja":"nein")],s:9,lh:20});
@@ -549,6 +572,49 @@ function buildXlsxZ(){const R=reportZ(mo),dec=ms=>+(ms/36e5).toFixed(2);
 function exportPdfZ(){saveFile(buildPdfZ(),"Zuschlaege_"+mo+".pdf","application/pdf")}
 function exportXlsxZ(){saveFile(buildXlsxZ(),"Zuschlaege_"+mo+".xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")}
 
+/* ---- Termin an oberer/unterer Kante ziehen: Beginn bzw. Dauer ändern ---- */
+function rzStart(ev){const h=ev.target.closest("[data-rz]"),el=h&&h.closest("[data-id]");if(!el)return;const a=S.a.find(x=>x.id==el.dataset.id),cal=document.querySelector(".cal");if(!a||!a.starts_at||!cal)return;
+  rs={el,a,edge:h.dataset.rz,sy:ev.clientY,pid:ev.pointerId,pp:+cal.dataset.pp,lo:+cal.dataset.h0*60,hi:+cal.dataset.h1*60,h0:+cal.dataset.h0,s0:tmin(a),d0:dm(a),on:false};rs.s=rs.s0;rs.d=rs.d0;
+  if(ev.preventDefault)ev.preventDefault()}
+document.addEventListener("pointermove",ev=>{if(!rs||ev.pointerId!=rs.pid)return;const dy=ev.clientY-rs.sy;
+  if(!rs.on){if(Math.abs(dy)<4)return;rs.on=true;try{rs.el.setPointerCapture(rs.pid)}catch(x){}}
+  let k=Math.round(dy/rs.pp/15)*15,st=rs.s0,du=rs.d0;
+  if(rs.edge=="t"){k=Math.max(rs.lo-rs.s0,Math.min(rs.d0-15,k));st=rs.s0+k;du=rs.d0-k}
+  else{k=Math.max(15-rs.d0,Math.min(rs.hi-rs.s0-rs.d0,k));du=rs.d0+k}
+  rs.s=st;rs.d=du;rs.el.style.top=((st-rs.h0*60)*rs.pp)+"px";rs.el.style.height=Math.max(du*rs.pp,26)+"px";
+  let dl=$("dl");if(!dl){dl=document.createElement("div");dl.id="dl";document.body.appendChild(dl)}
+  dl.textContent=fm(st)+"–"+fm(st+du)+" ("+du+" Min)";dl.style.left=(ev.clientX+14)+"px";dl.style.top=(ev.clientY-34)+"px"});
+function rzEnd(ok){if(!rs)return;const r=rs;rs=null;const dl=$("dl");if(dl)dl.remove();if(!r.on)return;noClick=Date.now()+500;
+  if(ok&&(r.s!=r.s0||r.d!=r.d0)){r.a.starts_at=fm(r.s)+":00";r.a.duration_min=r.d;mark(r.a);render();sync()}else render()}
+document.addEventListener("pointerup",ev=>{if(rs&&ev.pointerId==rs.pid)rzEnd(true)});
+document.addEventListener("pointercancel",ev=>{if(rs&&ev.pointerId==rs.pid)rzEnd(false)});
+
+/* ---- Einzelabrechnung pro Person (PDF und Word) ---- */
+const perP=k=>`<h3 style="margin:14px 0 4px;font-size:1rem">Einzeln pro Person</h3>`+report(mo).map(o=>`<div class="item" style="margin:4px 0"><span>${e(o.p.name)}</span><span class="btns"><button class="g" onclick="ex${k}('pdf','${o.p.id}')">PDF</button><button class="g" onclick="ex${k}('docx','${o.p.id}')">Word</button></span></div>`).join("");
+const slug=id=>{const p=S.prof.find(x=>x.id==id);return p?"_"+p.name.split(" ")[0].replace(/[^A-Za-z0-9]/g,""):""};
+const DOCX="application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+function docxBytes(bl){const run=(t,o)=>`<w:r><w:rPr>${o.b?"<w:b/>":""}<w:sz w:val="${o.s||20}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
+  const para=(t,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.sb||0}" w:after="${o.sa==null?80:o.sa}"/></w:pPr>${run(t,o)}</w:p>`;
+  const tbl=B=>{const w=B.w,tw=w.reduce((a,x)=>a+x,0);return `<w:tbl><w:tblPr><w:tblW w:w="${tw}" w:type="dxa"/><w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="BBBBBB"/>`).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${w.map(x=>`<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>${B.t.map((r,ri)=>`<w:tr>${r.map((c,ci)=>`<w:tc><w:tcPr><w:tcW w:w="${w[ci]}" w:type="dxa"/></w:tcPr>${para(String(c),{s:18,sa:20,b:(ri==0&&B.hd)||(B.last&&ri==B.t.length-1)})}</w:tc>`).join("")}</w:tr>`).join("")}</w:tbl>`+para("",{sa:60})};
+  const body=bl.map(B=>B.h?para(B.h,{b:1,s:B.lv==1?36:26,sb:B.lv==1?0:240,sa:120}):B.t?tbl(B):para(B.p,{s:B.s||20})).join("");
+  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',RT="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  return zipBytes([["[Content_Types].xml",X+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],
+   ["_rels/.rels",X+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RT}/officeDocument" Target="word/document.xml"/></Relationships>`],
+   ["word/document.xml",X+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
+function buildDocx(kind,only){const bl=[],A=(kind=="z"?reportZ(mo):report(mo)).filter(o=>!only||o.p.id==only),made="Erstellt am "+new Date().toLocaleDateString("de-DE");
+  if(kind=="t"){bl.push({h:"Arbeitszeiten "+mname(mo),lv:1});
+   if(A.length>1)bl.push({t:[["Name","Tage","Stunden","Dezimal"]].concat(A.map(o=>[o.p.name,o.days,fh(o.tot),hd(o.tot)])),w:[3400,1500,2400,2338],hd:1});
+   A.forEach(o=>{bl.push({h:o.p.name,lv:2});bl.push({p:o.days+" Tage · "+fh(o.tot)+" (dezimal "+hd(o.tot)+")"+(o.open?" · "+o.open+" Eintrag ohne Ende":"")});
+    bl.push({t:[["Datum","Kommen","Gehen","Dauer"]].concat(o.es.map(x=>[fd(dk(new Date(x.started_at))),tm(x.started_at),x.ended_at?tm(x.ended_at):"offen",x.ended_at?fh(Date.parse(x.ended_at)-Date.parse(x.started_at)):"-"])).concat([["Summe","","",fh(o.tot)]]),w:[2800,2200,2200,2438],hd:1,last:1})})}
+  else{bl.push({h:"Zuschlagsauswertung "+mname(mo),lv:1});
+   bl.push({p:"Nacht = 22:00–06:00 Uhr, Sonntag, gesetzliche Feiertage Sachsen. Die Kategorien überschneiden sich. Pausen unter 30 Min automatisch verlängert: "+(autoP()?"ja":"nein"),s:16});
+   if(A.length>1)bl.push({t:[["Name","Gesamt","22–06 Uhr","Sonntag","Feiertag"]].concat(A.map(o=>[o.p.name,hh(o.tot),hh(o.night),hh(o.sun),hh(o.hol)])),w:[3038,1650,1650,1650,1650],hd:1});
+   A.forEach(o=>{bl.push({h:o.p.name,lv:2});bl.push({p:"Gesamt "+hh(o.tot)+" h (dezimal "+hd(o.tot)+") · 22–06 Uhr "+hh(o.night)+" h · Sonntag "+hh(o.sun)+" h · Feiertag "+hh(o.hol)+" h"+(o.open?" · "+o.open+" Eintrag ohne Ende (zählt nicht mit)":"")});
+    bl.push({t:[["Datum","Kommen","Gehen","Gesamt","22–06","Sonntag","Feiertag","Feiertag (Name)"]].concat(o.rows.map(r=>[fd(dk(r.s)),tm(r.s),tm(r.e),hh(r.tot),hh(r.night),hh(r.sun),hh(r.hol),r.hn])).concat([["Summe","","",hh(o.tot),hh(o.night),hh(o.sun),hh(o.hol),""]]),w:[1300,900,900,1000,1000,1000,1000,2538],hd:1,last:1})})}
+  bl.push({p:made,s:16});return docxBytes(bl)}
+function exT(f,id){const n=id?slug(id):"";if(f=="pdf")saveFile(buildPdf(id),"Arbeitszeiten_"+mo+n+".pdf","application/pdf");else saveFile(buildDocx("t",id),"Arbeitszeiten_"+mo+n+".docx",DOCX)}
+function exZ(f,id){const n=id?slug(id):"";if(f=="pdf")saveFile(buildPdfZ(id),"Zuschlaege_"+mo+n+".pdf","application/pdf");else saveFile(buildDocx("z",id),"Zuschlaege_"+mo+n+".docx",DOCX)}
+
 /* ---- Termine verschieben (Maus und Finger) ---- */
 const fname=n=>n?n.split(" ")[0]:"Offen";
 function dropInfo(d){const L=[...document.querySelectorAll(".lane")];if(!L.length)return null;
@@ -572,7 +638,8 @@ function dend(ok){if(!drag)return;const d=drag;clearTimeout(d.t);clearInterval(d
  if(!ok)return;const i=dropInfo(d);if(!i)return;const a=d.a;
  if(a.starts_at&&a.starts_at.slice(0,5)==fm(i.m)&&(a.assignee||"")==i.name)return;
  a.starts_at=fm(i.m)+":00";a.assignee=i.name||null;mark(a);render();sync()}
-document.addEventListener("pointerdown",ev=>{if(!can()||drag||ev.button>0)return;
+document.addEventListener("pointerdown",ev=>{if(!can()||drag||rs||ev.button>0)return;
+  if(ev.target.closest&&ev.target.closest("[data-rz]"))return rzStart(ev);
  const el=ev.target.closest&&ev.target.closest("[data-id]");if(!el||!el.closest("#app"))return;
  const a=S.a.find(x=>x.id==el.dataset.id);if(!a)return;const cal=document.querySelector(".cal");
  drag={el,a,sx:ev.clientX,sy:ev.clientY,x:ev.clientX,y:ev.clientY,grab:ev.clientY-el.getBoundingClientRect().top,dur:dm(a),on:false,pt:ev.pointerType,sl:cal?cal.scrollLeft:0,sY:scrollY,pid:ev.pointerId};
@@ -582,7 +649,7 @@ document.addEventListener("pointermove",ev=>{if(!drag||ev.pointerId!=drag.pid)re
  dmove()});
 document.addEventListener("pointerup",ev=>{if(drag&&ev.pointerId==drag.pid)dend(true)});
 document.addEventListener("pointercancel",ev=>{if(drag&&ev.pointerId==drag.pid)dend(false)});
-document.addEventListener("touchmove",ev=>{if(drag&&drag.on)ev.preventDefault()},{passive:false});
+document.addEventListener("touchmove",ev=>{if((drag&&drag.on)||(rs&&rs.on))ev.preventDefault()},{passive:false});
 document.addEventListener("contextmenu",ev=>{if(drag)ev.preventDefault()});
 
 render();sync();
