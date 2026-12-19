@@ -123,7 +123,7 @@ textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(
 .lgw{display:flex;align-items:center;gap:10px;min-width:0}.lg.busy{background:#e6a55e}.bzn{font-weight:600;color:#a85d12;white-space:nowrap}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bzn{color:#f0b676}}
 :root[data-theme="dark"] .bzn{color:#f0b676}
-.og{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:6px;min-width:max-content}
+.og{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:6px;align-items:start}.oc{min-width:0}.oc .ab{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 .oc{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:4px;min-height:90px}.oc.t{border-color:var(--ac)}
 .oc .ab,.omc .ab{margin:4px 0;padding:4px 6px;font-size:.82rem}
 .om{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -612,6 +612,12 @@ function zOk(){const q=zq;if(!q)return;zq=null;
   if(q.ds)x.started_at=new Date(Date.parse(x.started_at)+q.ds*6e4).toISOString();
   if(q.de&&x.ended_at)x.ended_at=new Date(Date.parse(x.ended_at)+q.de*6e4).toISOString();
   mark(x);save();render();sync();toast("Zeit geändert")}
+/* Enter bestätigt überall (Eingabefeld -> nächstliegender Speichern-Knopf) */
+document.addEventListener("keydown",ev=>{if(ev.key!="Enter"||ev.shiftKey||ev.ctrlKey||ev.altKey||ev.isComposing||ev.defaultPrevented||zq)return;
+  const t=ev.target;if(!t||!/^(INPUT|TEXTAREA)$/.test(t.tagName)||/^(checkbox|radio|file|button|submit)$/.test(t.type)||t.getAttribute("onchange"))return;
+  for(let el=t.parentElement;el&&el!==document.body;el=el.parentElement){
+   const b=[...el.querySelectorAll("button")].find(x=>!x.disabled&&/^(addV|chPw|savePm|saveDay|addA)\(/.test(x.getAttribute("onclick")||""));
+   if(b){ev.preventDefault();b.click();return}}});
 document.addEventListener("keydown",ev=>{if(!zq)return;if(ev.key=="Enter"){ev.preventDefault();zOk()}else if(ev.key=="Escape"){ev.preventDefault();zNo()}});
 
 /* ---- Datensicherung (nur Thomas): alle Tabellen direkt vom Server, Excel + JSON, Wiederherstellen ---- */
