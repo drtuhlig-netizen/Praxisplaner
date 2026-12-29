@@ -145,10 +145,12 @@ textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(
 .wzh{position:absolute;right:-9px;bottom:-9px;width:20px;height:20px;border-radius:50%;background:#d22;touch-action:none}
 .wzm{background:#eef6ff;border-radius:8px;padding:6px 8px;margin:6px 0}.wzr{padding:8px 0;border-top:1px solid var(--bd)}
 .wzsg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;display:flex;align-items:center;justify-content:center;padding:10px}.wzsg .card{background:#fff;width:100%;max-width:760px}#wzc{width:100%;border:1px solid #999;background:#fff;touch-action:none;border-radius:8px}
+.wzin{position:absolute;left:0;top:0;border:0;background:transparent;resize:none;font-family:Helvetica,Arial,sans-serif;color:#111;padding:0 3px;outline:none;overflow:hidden;touch-action:manipulation;line-height:1.15;box-sizing:border-box;margin:0}.wzf.text.sel{background:rgba(255,230,120,.35)}.wzds{position:absolute;left:8%;right:8%;top:55%;border-top:2px solid #111;pointer-events:none}.wzp{touch-action:manipulation}.wzf.logo{border-color:#2a7}
+.tfa{min-width:84px;padding:10px 12px;border:0;border-radius:10px;font-weight:700;line-height:1.1}.tfab{padding:8px 10px}.stt{width:100%;border-collapse:collapse}.stt td,.stt th{padding:6px;border-bottom:1px solid var(--bd);text-align:left}details ul{margin:6px 0 10px 18px;padding:0}details li{margin:4px 0}
 </style></head><body>
 <div id="app"><p style="padding:16px">Praxisplaner wird geladen …<br>Bleibt diese Meldung stehen, läuft die Seite nicht richtig (Adresse prüfen).</p></div><div id="ts"></div>
 <script>
-const APPV=24;
+const APPV=25;
 window.onerror=function(m,s,l){document.getElementById("app").innerHTML='<p style="padding:16px">Fehler in der App: '+String(m).replace(/</g,"&lt;")+' (Zeile '+l+')</p>'};
 const LOGO="data:image/png;base64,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";
 const SB="https://fauckovuribrghtnzoek.supabase.co",KEY="sb_publishable_NDlwb7HPyjV9wC5WzvOs7A_5nUD8DTA";
@@ -219,7 +221,7 @@ async function sync(){
  }catch(x){st=x=="auth"?"auth":"offline"}
  busy=0;render(true)}
 
-async function login(){const em=$("le").value.trim(),pw=$("lp").value;msg="";
+async function login(){let em=$("le").value.trim(),pw=$("lp").value;msg="";if(em&&em.indexOf("@")<0){em=tfaMail(em);pw=tfaPw(pw)}
  try{const r=await auth("password",{email:em,password:pw});
   if(!r.ok){msg=r.status<500?"E-Mail oder Passwort falsch":"Serverfehler";return render()}
   const j=await r.json();if(S.owner&&S.owner!=j.user.id)S=EMPTY();
@@ -240,11 +242,12 @@ async function chPw(){const a=$("pw1").value,b=$("pw2").value;
 function addA(){const d=$("ad").value,k=$("ak").value.trim();if(!d||!k)return toast("Datum und Kunde nötig");
  const v={starts_on:d,starts_at:$("ah").value||null,customer:k,place:$("ao").value.trim(),reason:$("at").value.trim(),assignee:$("aw").value||null,duration_min:+$("au").value||60},ph=$("ap").value.trim(),r0=ed&&S.a.find(x=>x.id==ed);
  if(ph||(r0&&r0.phone))v.phone=ph||null;
+ if(zetPh){v.photo=zetPh;zetPh=""}
  const pr=$("ar").value;if(pr||(r0&&r0.prio))v.prio=pr||null;
  if(ed){const r=S.a.find(x=>x.id==ed);Object.assign(r,v);mark(r);ed=null}else S.a.push(Object.assign({id:uid(),deleted:false,_n:1},v));
- ed=null;nw=null;day=d;drClear();save();render();sync()}
+ ed=null;nw=null;day=d;drClear();dictLearn(v.reason);save();render();sync()}
 function editA(i){if(Date.now()<noClick)return;const r=S.a.find(x=>x.id==i);if(!r)return;ed=i;day=r.starts_on;render()}
-function cancelA(){ed=null;nw=null;drClear();render()}
+function cancelA(){ed=null;nw=null;zetPh="";drClear();render()}
 function openNew(w,t,d){ed=null;nw={w:w||"",t:t||"08:00",d:d||""};render();setTimeout(()=>{const x=$("ak");if(x)x.focus()},60)}
 function laneClick(ev,lb){if(Date.now()<noClick||drag||(ev.target.closest&&ev.target.closest(".ev")))return;
  const cal=document.querySelector(".cal"),h0=+cal.dataset.h0,pp=+cal.dataset.pp;
@@ -263,10 +266,10 @@ function dec(i,s){const r=S.v.find(x=>x.id==i);r.status=s;mark(r);render();sync(
 
 /* ---- Ansichten ---- */
 const VO=["Thomas Uhlig","Christina Hertwig","Rahel Kreißig","Hanna Kunze"],CL=["#2f6b4f","#2b6cb0","#b4531a","#7b4bb0","#a1306b"];
-const vets=()=>{const m=new Map();VO.forEach(n=>m.set(n,{name:n}));S.prof.filter(p=>p.role!="praxis").forEach(p=>m.set(p.name,p));const f=n=>{const i=VO.indexOf(n);return i<0?99:i};return[...m.values()].sort((x,y)=>f(x.name)-f(y.name)||x.name.localeCompare(y.name))};
+const vets=all=>{const m=new Map();VO.forEach(n=>m.set(n,{name:n}));S.prof.filter(p=>p.role!="praxis"&&(all||!p.tfa)&&p.active!==false).forEach(p=>m.set(p.name,p));const f=n=>{const i=VO.indexOf(n);return i<0?99:i};return[...m.values()].sort((x,y)=>f(x.name)-f(y.name)||x.name.localeCompare(y.name))};
 const tint=c=>`border-color:${c};background:${c}30`;
-const PRIO=[["","Normal (grün/Spaltenfarbe)"],["urgent","Dringend (roter Rahmen)"],["week","Diese Woche (bräunlicher Rahmen)"],["meds","Medikamentenabgabe (gelber Rahmen)"]];
-const bc=a=>{const p=a.prio;if(p=="urgent")return"#d62020";if(!vets().some(v=>v.name==a.assignee)){if(p=="week")return"#8b6b43";if(p=="meds")return"#e0a800"}return null};
+
+const bc=a=>{const k=a.prio&&kinds().find(x=>x.id==a.prio);if(!k)return null;if(!k.open||!vets().some(v=>v.name==a.assignee))return k.color;return null};
 const tnt=(a,c)=>{const b=bc(a);return tint(c)+(b?`;border-color:${b};border-width:3px`:"")};
 const col=n=>{const i=vets().findIndex(p=>p.name==n);return i<0?"#6b7a70":CL[i%CL.length]};
 const can=()=>{const m=me();return !!m&&(m.role=="admin"||m.role=="praxis")};
@@ -283,7 +286,7 @@ function pack(L){const out=[];let cl=[],end=0;
   const used=cl.filter(x=>x.f>s).map(x=>x.c);let c=0;while(used.includes(c))c++;
   cl.push({a,s,f,c});end=Math.max(end,f)});
  if(cl.length)fin();return out}
-const vA=()=>{const t=today(),dd=day||t,all=live("a");
+const vA0=()=>{const t=today(),dd=day||t,all=live("a");
  const stf=isStaff();if(stf&&sv!="d")return vWeek();
  const r=ed?S.a.find(x=>x.id==ed):null,v=r||{starts_on:dd,starts_at:nw?nw.t:"08:00",duration_min:60,customer:"",place:"",reason:"",assignee:nw?nw.w:""};
  const dayA=all.filter(a=>a.starts_on==dd&&(!stf||a.assignee==me().name||!vets().some(p=>p.name==a.assignee))).sort((x,y)=>(x.starts_at||"").localeCompare(y.starts_at||"")),sch=dayA.filter(a=>a.starts_at),un=dayA.filter(a=>!a.starts_at);
@@ -295,11 +298,11 @@ const vA=()=>{const t=today(),dd=day||t,all=live("a");
  const PP=1.2,H=(h1-h0)*60*PP;
  const lanes=VS.map(p=>({n:p.name,c:col(p.name),L:dayA.filter(a=>a.assignee==p.name),sw:SW[p.name],du:p.id?duty(p.id,dd):null,u:p.id||""})).concat([{n:"Offen",c:"#6b7a70",L:dayA.filter(a=>!vets().some(p=>p.name==a.assignee))}]);
  const hours=[];for(let h=h0;h<h1;h++)hours.push(h);
- const body=l=>`<div class="lb" onclick="laneClick(event,this)" style="height:${H}px;background:repeating-linear-gradient(to bottom,var(--bd) 0 1px,transparent 1px ${60*PP}px)">${ud(l.du,h0,h1,PP,adm&&l.u?{u:l.u,d:dd}:null)}<div class="evw" style="right:${l.sw?10:0}px">${pack(l.L.filter(a=>a.starts_at)).map(x=>`<div class="ev${dnc(x.a)}" data-id="${x.a.id}" title="${e(x.a.customer)}" style="top:${(x.s-h0*60)*PP}px;height:${Math.max(dm(x.a)*PP,26)}px;left:${x.c*100/x.n}%;width:${100/x.n}%;${tnt(x.a,col(x.a.assignee))}" onclick="editA('${x.a.id}')"><i class="rz t" data-rz="t"></i><i class="rz b" data-rz="b"></i><b>${rng(x.a)}</b> ${e(x.a.customer)}<br>${x.a.phone?"☎ "+e(x.a.phone)+" ":""}${e(x.a.place)} ${e(x.a.reason)}</div>`).join("")}</div>${(l.sw||[]).map(q=>`<div class="sw${q.run?" run":""}" title="${e(l.n)}: ${tm(dS+q.s*6e4)}–${q.run?"jetzt":tm(dS+q.f*6e4)}" style="top:${(q.s-h0*60)*PP}px;height:${Math.max((q.f-q.s)*PP,3)}px;background:${l.c};--sc:${l.c}"></div>`).join("")}</div>`;
+ const body=l=>`<div class="lb" onclick="laneClick(event,this)" style="height:${H}px;background:repeating-linear-gradient(to bottom,var(--bd) 0 1px,transparent 1px ${60*PP}px)">${ud(l.du,h0,h1,PP,adm&&l.u?{u:l.u,d:dd}:null)}<div class="evw" style="right:${l.sw?10:0}px">${pack(l.L.filter(a=>a.starts_at)).map(x=>`<div class="ev${dnc(x.a)}" data-id="${x.a.id}" title="${e(x.a.customer)}" style="top:${(x.s-h0*60)*PP}px;height:${Math.max(dm(x.a)*PP,26)}px;left:${x.c*100/x.n}%;width:${100/x.n}%;${tnt(x.a,col(x.a.assignee))}" onclick="editA('${x.a.id}')"><i class="rz t" data-rz="t"></i><i class="rz b" data-rz="b"></i><b>${rng(x.a)}</b> ${e(x.a.customer)}<br>${(x.a.phone?"☎ "+e(x.a.phone)+" ":"")+(x.a.photo?"📷 ":"")}${e(x.a.place)} ${e(x.a.reason)}</div>`).join("")}</div>${(l.sw||[]).map(q=>`<div class="sw${q.run?" run":""}" title="${e(l.n)}: ${tm(dS+q.s*6e4)}–${q.run?"jetzt":tm(dS+q.f*6e4)}" style="top:${(q.s-h0*60)*PP}px;height:${Math.max((q.f-q.s)*PP,3)}px;background:${l.c};--sc:${l.c}"></div>`).join("")}</div>`;
  return apptModal(dd)+(dy&&adm?dayModal():"")+(stf?svNav():"")+
   `<div class="card"><div class="row"><button class="g" onclick="shiftDay(-1)">‹</button><input type="date" value="${dd}" onchange="setDay(this.value)"><button class="g" onclick="shiftDay(1)">›</button></div><button class="g" onclick="setDay(today())">Heute</button></div>`+
  `<h2>${new Date(dd+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"})}${holName(dd)?` <span class="hol" style="font-size:.8rem">· ${e(holName(dd))}</span>`:""}</h2>`+
- (un.length?`<div class="card"><b>Ohne Uhrzeit</b>${un.map(a=>`<div class="ab${dnc(a)}" data-id="${a.id}" style="${tnt(a,col(a.assignee))};margin-top:6px" onclick="editA('${a.id}')"><b>${e((a.assignee||"offen").split(" ")[0])}:</b> ${e(a.customer)} <small>${a.phone?"☎ "+e(a.phone)+" ":""}${e(a.place)} ${e(a.reason)}</small></div>`).join("")}</div>`:"")+
+ (un.length?`<div class="card"><b>Ohne Uhrzeit</b>${un.map(a=>`<div class="ab${dnc(a)}" data-id="${a.id}" style="${tnt(a,col(a.assignee))};margin-top:6px" onclick="editA('${a.id}')"><b>${e((a.assignee||"offen").split(" ")[0])}:</b> ${e(a.customer)} <small>${(a.phone?"☎ "+e(a.phone)+" ":"")+(a.photo?"📷 ":"")}${e(a.place)} ${e(a.reason)}</small></div>`).join("")}</div>`:"")+
  `<div class="leg">${LEGP}</div><div class="cal" data-h0="${h0}" data-h1="${h1}" data-pp="${PP}"><div class="ax"><div class="sp"></div><div class="lb" style="height:${H}px">${hours.map(h=>`<div class="hl" style="top:${(h-h0)*60*PP}px">${p2(h)}:00</div>`).join("")}</div></div><div class="lanes">${lanes.map(l=>`<div class="lane" data-u="${l.u||""}" data-d="${dd}" data-n="${l.n=="Offen"?"":e(l.n)}"><h3 onclick="openNew(this.parentNode.dataset.n,'08:00')" style="border-color:${l.c}">${e(l.n.split(" ")[0])} <span class="mu">(${l.L.length})</span></h3><div class="dt">${dutyTxt(l.du)}</div>${body(l)}</div>`).join("")}</div></div>`};
 
 const vZ=()=>{const u=S.sess.user.id,o=live("t").find(x=>x.user_id==u&&!x.ended_at),L=live("t").filter(x=>x.user_id==u).sort((a,b)=>b.started_at.localeCompare(a.started_at)).slice(0,40);
@@ -314,20 +317,22 @@ const vX=()=>{const op=live("v").filter(x=>x.status=="open");
 return `<h2>Offene Urlaubsanträge</h2>`+(op.map(x=>`<div class="card item"><div><b>${e(nm(x.user_id))}</b><br>${fd(x.from_date)} – ${fd(x.to_date)} (${days(x)} Tage)<br><span class="mu">${e(x.note)}</span></div><div class="btns"><button onclick="dec('${x.id}','approved')">OK</button><button class="g" onclick="dec('${x.id}','rejected')">Nein</button></div></div>`).join("")||`<p class="mu">Keine offenen Anträge.</p>`)+
 `<h2>Arbeitszeit diesen Monat</h2><div class="card">${S.prof.filter(p=>p.role!="praxis").map(p=>`<div class="item"><span>${e(p.name)}</span><b>${month(p.id)}</b></div>`).join("")}</div>`+quotaCard()+backupCard()};
 
-const vC=()=>`<div class="card"><h2>Passwort ändern</h2><input id="pw1" type="password" autocomplete="new-password" placeholder="Neues Passwort (mind. 8 Zeichen)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Passwort wiederholen"><button onclick="chPw()">Passwort ändern</button><p class="mu">Angemeldet als ${e(me().name)}. Dafür ist Internet nötig.</p></div>`;
+const vC0=()=>`<div class="card"><h2>Passwort ändern</h2><input id="pw1" type="password" autocomplete="new-password" placeholder="Neues Passwort (mind. 8 Zeichen)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Passwort wiederholen"><button onclick="chPw()">Passwort ändern</button><p class="mu">Angemeldet als ${e(me().name)}. Dafür ist Internet nötig.</p></div>`;
 
 const typing=()=>{if(!me())return false;const a=document.activeElement;return !!(ed||nw||dy||pm||zq||tab=="w"||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest&&a.closest("#app")))};
-const SCS=".cal,.pgw,.zwrap,.lanes,nav,.mo";
+const SCS=".cal,.pgw,.zwrap,.lanes,nav,.mo,.og,.omw,.wzp";
+function scGet(){const o={};SCS.split(",").forEach(k=>{o[k]=[...document.querySelectorAll(k)].map(x=>[x.scrollLeft,x.scrollTop])});return o}
+function scSet(o){SCS.split(",").forEach(k=>{[...document.querySelectorAll(k)].forEach((x,i)=>{const v=o[k]&&o[k][i];if(v){x.scrollLeft=v[0];x.scrollTop=v[1]}})})}
 function render(bg){if((drag&&drag.on)||(zd&&zd.on)||(rs&&rs.on)||(dhs&&dhs.on))return;if(bg===true&&typing()){pendR=1;return}pendR=0;
- const af=document.activeElement,fo=af&&af.id&&/^(INPUT|TEXTAREA)$/.test(af.tagName)?{id:af.id,a:af.selectionStart,b:af.selectionEnd}:null,sc=[...document.querySelectorAll(SCS)].map(x=>[x.scrollLeft,x.scrollTop]),wy=scrollY,wx=scrollX;
+ const af=document.activeElement,fo=af&&af.id&&/^(INPUT|TEXTAREA)$/.test(af.tagName)?{id:af.id,a:af.selectionStart,b:af.selectionEnd}:null,sc=scGet(),wy=scrollY,wx=scrollX;
  const fv={},fc={};["ad","ah","au","ak","ap","ar","ao","at","aw","qu","qk","qa","qb","xdm","xda","xdb","xda2","xdb2","xrm","xra","xrb","xra2","xrb2","xvs","xvt","xvg","qd"].forEach(i=>{const x=$(i);if(x)fv[i]=x.value});for(let i=0;i<7;i++){const x=$("pw"+i);if(x)fc[i]=x.checked}const A=$("app"),m=me();A.style.maxWidth="";
  if(!m){A.innerHTML=`<div class="card"><div class="lg big"><img src="${LOGO}" alt="Tierarztpraxis Dr.med.vet. Thomas Uhlig"></div><h1>Praxisplaner</h1><label>E-Mail<input id="le" type="email" autocomplete="username" onkeydown="if(event.key=='Enter')login()"></label><label>Passwort<input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()"></label><button onclick="login()">Anmelden</button><p class="er">${e(msg)}</p>${pend()?`<p class="mu">${pend()} ungesendete Änderung(en) auf diesem Gerät werden nach der Anmeldung abgeglichen.</p>`:""}</div>`;return}
- const r=m.role,tabs=[["a","Termine"],["o","Offen"]].concat(r=="praxis"?[]:r=="admin"?[["v","Dienst-Urlaub"]]:[["z","Zeit"],["v","Dienst-Urlaub"]]).concat(r=="admin"?[["x","Verwaltung"],["e","Auswertung"]]:[]).concat([["c","Konto"],["w","Werkzeuge"]]);
- if(!tabs.some(t=>t[0]==tab))tab="a";
+ const r=m.role,tabs=(m.tfa?[]:[["a","Termine"],["o","Offen"]]).concat(r=="praxis"?[]:r=="admin"?[["v","Dienst-Urlaub"]]:[["z","Zeit"],["v","Dienst-Urlaub"]]).concat(r=="admin"?[["x","Verwaltung"],["e","Auswertung"]]:[]).concat(m.tfa?[["c","Konto"],["h","Handbuch"]]:[["c","Konto"],["w","Werkzeuge"],["h","Handbuch"]]).concat(r=="admin"?[["s","Einstellungen"]]:[]);
+ if(!tabs.some(t=>t[0]==tab))tab=tabs[0][0];
  const s=st=="sync"?"Synchronisiere…":st=="auth"?"Bitte neu anmelden":(!navigator.onLine||st=="offline")?"Offline":"Synchronisiert",n=pend();
  A.style.maxWidth=tab=="c"?"":tab=="x"?"1100px":"none";
- A.innerHTML=`<header class="hdr">${hdrLogo()}<button class="g" onclick="logout()">Abmelden</button></header>${r=="staff"?clk():""}<div class="bar"><span><b>${e(m.name)}</b> · ${s}${n?" · "+n+" offen":""}</span>${st=="auth"?`<button onclick="relogin()">Anmelden</button>`:`<button class="g" onclick="sync()">Abgleichen</button>`}</div><nav>${tabs.map(t=>`<button class="${t[0]==tab?"on":""}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join("")}</nav>`+({a:vA,o:vO,z:vZ,v:vV,x:vX,c:vC,e:vE,w:vW}[tab])()+`<p class="mu" style="text-align:center;margin:20px 0 6px">App-Version 24</p>`;for(const i in fv){const x=$(i);if(x)x.value=fv[i]}for(const i in fc){const x=$("pw"+i);if(x)x.checked=fc[i]}document.querySelectorAll("textarea.ta").forEach(grow);const zk=$("zok");if(zk)zk.focus();
- [...document.querySelectorAll(SCS)].forEach((x,i)=>{if(sc[i]){x.scrollLeft=sc[i][0];x.scrollTop=sc[i][1]}});if(wy||wx)scrollTo(wx,wy);
+ A.innerHTML=`<header class="hdr">${hdrLogo()}<button class="g" onclick="logout()">Abmelden</button></header>${r=="staff"?clk():""}<div class="bar"><span><b>${e(m.name)}</b> · ${s}${n?" · "+n+" offen":""}</span>${st=="auth"?`<button onclick="relogin()">Anmelden</button>`:`<button class="g" onclick="sync()">Abgleichen</button>`}</div><nav>${tabs.map(t=>`<button class="${t[0]==tab?"on":""}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join("")}</nav>`+({a:vA,o:vO,z:vZ,v:vV,x:vX,c:vC,e:vE,w:vW,s:vS,h:vH}[tab])()+`<p class="mu" style="text-align:center;margin:20px 0 6px">App-Version 25</p>`;for(const i in fv){const x=$(i);if(x)x.value=fv[i]}for(const i in fc){const x=$("pw"+i);if(x)x.checked=fc[i]}document.querySelectorAll("textarea.ta").forEach(grow);const zk=$("zok");if(zk)zk.focus();
+ scSet(sc);if(wy||wx)scrollTo(wx,wy);
  if(fo&&!zk){const x=$(fo.id);if(x&&document.activeElement!==x){try{x.focus({preventScroll:true});if(fo.a!=null)x.setSelectionRange(fo.a,fo.b)}catch(e){}}}}
 
 
@@ -338,7 +343,7 @@ const hh=ms=>fh(ms).replace(" h","");
 const mname=m=>{const q=m.split("-");return new Date(+q[0],+q[1]-1,1).toLocaleDateString("de-DE",{month:"long",year:"numeric"})};
 const clk=()=>{const u=S.sess.user.id,o=live("t").find(x=>x.user_id==u&&!x.ended_at);
  return `<div class="card item clk"><div><b>${o?"Eingestempelt":"Nicht eingestempelt"}</b><br><span class="mu">${o?"seit "+tm(o.started_at)+" Uhr ("+fh(Date.now()-Date.parse(o.started_at))+")":"Dieser Monat: "+month(u)}</span></div><button class="${o?"g":""}" onclick="stamp()">${o?"Gehen":"Kommen"}</button></div>`};
-function report(m){const out=[];vets().filter(p=>p.id).forEach(p=>{
+function report(m){const out=[];vets(1).filter(p=>p.id).forEach(p=>{
  const es=live("t").filter(x=>x.user_id==p.id&&dk(new Date(x.started_at)).slice(0,7)==m).sort((a,b)=>a.started_at.localeCompare(b.started_at));
  if(p.role=="admin"&&!es.length)return;let tot=0,open=0;const ds=new Set();
  es.forEach(x=>{ds.add(dk(new Date(x.started_at)));if(x.ended_at)tot+=Date.parse(x.ended_at)-Date.parse(x.started_at);else open++});
@@ -352,8 +357,8 @@ function delT(i){const x=S.t.find(r=>r.id==i);if(!x||!confirm("Diesen Zeiteintra
  if(x._n)S.t=S.t.filter(r=>r!==x);else{x.deleted=true;mark(x)}save();render();sync()}
 function addT(){if(!tp)return;const n=new Date(),cur=n.getFullYear()+"-"+p2(n.getMonth()+1),d=mo==cur?today():mo+"-01";
  S.t.push({id:uid(),user_id:tp,started_at:new Date(d+"T08:00").toISOString(),ended_at:new Date(d+"T16:00").toISOString(),deleted:false,_n:1});save();render();sync()}
-const vE=()=>{const n=new Date(),cur=n.getFullYear()+"-"+p2(n.getMonth()+1);if(!mo)mo=cur;
- const P=vets().filter(p=>p.id);if(!P.some(p=>p.id==tp))tp=(P.find(p=>p.role=="staff")||P[0]||{}).id||"";
+const vE0=()=>{const n=new Date(),cur=n.getFullYear()+"-"+p2(n.getMonth()+1);if(!mo)mo=cur;
+ const P=vets(1).filter(p=>p.id);if(!P.some(p=>p.id==tp))tp=(P.find(p=>p.role=="staff")||P[0]||{}).id||"";
  const E=live("t").filter(x=>x.user_id==tp&&dk(new Date(x.started_at)).slice(0,7)==mo).sort((a,b)=>a.started_at.localeCompare(b.started_at)),R=report(mo);
  return stripCard()+`<div class="card"><details ${edOpen?"open":""} ontoggle="edOpen=this.open"><summary><b>Einzelne Einträge bearbeiten</b> (Uhrzeiten eintippen)</summary>`+
  (E.map(x=>`<div class="trow"><input type="datetime-local" value="${loc(x.started_at)}" onchange="editT('${x.id}','s',this.value)"><input type="datetime-local" value="${x.ended_at?loc(x.ended_at):""}" onchange="editT('${x.id}','e',this.value)"><div class="item"><span class="mu">${x.ended_at?fh(Date.parse(x.ended_at)-Date.parse(x.started_at)):"läuft noch"}</span><button class="g" onclick="delT('${x.id}')">Löschen</button></div></div>`).join("")||`<p class="mu">Keine Einträge in diesem Monat.</p>`)+
@@ -474,14 +479,14 @@ function vWeek(){const m=me(),t=today(),mon=wStart(day||t),ds=[0,1,2,3,4,5,6].ma
  let h0=6,h1=20;all.forEach(a=>{h0=Math.min(h0,Math.floor(tmin(a)/60));h1=Math.max(h1,Math.ceil((tmin(a)+dm(a))/60))});h1=Math.min(h1,24);
  const PP=1.2,H=(h1-h0)*60*PP,hours=[];for(let h=h0;h<h1;h++)hours.push(h);
  const lanes=ds.map((d,i)=>{const L=all.filter(a=>a.starts_on==d).sort((x,y)=>x.starts_at.localeCompare(y.starts_at));
-  return `<div class="lane" data-d="${d}" data-n="${e(m.name)}"><h3 onclick="goDay('${d}')" style="border-color:${d==t?"var(--ac)":"var(--bd)"}${d==t?";color:var(--ac)":""}">${WD[i]} ${d.slice(8)}.${d.slice(5,7)}.${holName(d)?` <span class="hol">${e(holName(d))}</span>`:""}</h3><div class="dt">${dutyTxt(duty(m.id,d))}</div><div class="lb" onclick="wkClick(event,this,'${d}')" style="height:${H}px;background:repeating-linear-gradient(to bottom,var(--bd) 0 1px,transparent 1px ${60*PP}px)">${ud(duty(m.id,d),h0,h1,PP)}<div class="evw" style="right:0">${pack(L).map(x=>`<div class="ev${dnc(x.a)}" data-id="${x.a.id}" onclick="editA('${x.a.id}')" style="top:${(x.s-h0*60)*PP}px;height:${Math.max(dm(x.a)*PP,26)}px;left:${x.c*100/x.n}%;width:${100/x.n}%;${tnt(x.a,col(m.name))}"><i class="rz t" data-rz="t"></i><i class="rz b" data-rz="b"></i><b>${rng(x.a)}</b> ${e(x.a.customer)}<br>${x.a.phone?"☎ "+e(x.a.phone)+" ":""}${e(x.a.place)} ${e(x.a.reason)}</div>`).join("")}</div></div></div>`}).join("");
+  return `<div class="lane" data-d="${d}" data-n="${e(m.name)}"><h3 onclick="goDay('${d}')" style="border-color:${d==t?"var(--ac)":"var(--bd)"}${d==t?";color:var(--ac)":""}">${WD[i]} ${d.slice(8)}.${d.slice(5,7)}.${holName(d)?` <span class="hol">${e(holName(d))}</span>`:""}</h3><div class="dt">${dutyTxt(duty(m.id,d))}</div><div class="lb" onclick="wkClick(event,this,'${d}')" style="height:${H}px;background:repeating-linear-gradient(to bottom,var(--bd) 0 1px,transparent 1px ${60*PP}px)">${ud(duty(m.id,d),h0,h1,PP)}<div class="evw" style="right:0">${pack(L).map(x=>`<div class="ev${dnc(x.a)}" data-id="${x.a.id}" onclick="editA('${x.a.id}')" style="top:${(x.s-h0*60)*PP}px;height:${Math.max(dm(x.a)*PP,26)}px;left:${x.c*100/x.n}%;width:${100/x.n}%;${tnt(x.a,col(m.name))}"><i class="rz t" data-rz="t"></i><i class="rz b" data-rz="b"></i><b>${rng(x.a)}</b> ${e(x.a.customer)}<br>${(x.a.phone?"☎ "+e(x.a.phone)+" ":"")+(x.a.photo?"📷 ":"")}${e(x.a.place)} ${e(x.a.reason)}</div>`).join("")}</div></div></div>`}).join("");
  return apptModal(day||t)+svNav()+`<div class="card"><div class="row"><button class="g" onclick="shiftDay(-7)">‹</button><input type="date" value="${day||t}" onchange="setDay(this.value)"><button class="g" onclick="shiftDay(7)">›</button></div><button class="g" onclick="setDay(today())">Diese Woche</button></div>`+
  `<h2>KW ${kw(mon)} · ${fd(mon)} – ${fd(ds[6])}</h2>`+
- (un.length?`<div class="card"><b>Ohne Uhrzeit</b>${un.map(a=>`<div class="ab${dnc(a)}" data-dn="${a.id}" onclick="editA('${a.id}')" style="${tnt(a,col(a.assignee))};margin-top:6px"><b>${fd(a.starts_on)}</b> ${e(a.customer)} <small>${a.phone?"☎ "+e(a.phone)+" ":""}${e(a.place)} ${e(a.reason)}</small></div>`).join("")}</div>`:"")+
+ (un.length?`<div class="card"><b>Ohne Uhrzeit</b>${un.map(a=>`<div class="ab${dnc(a)}" data-dn="${a.id}" onclick="editA('${a.id}')" style="${tnt(a,col(a.assignee))};margin-top:6px"><b>${fd(a.starts_on)}</b> ${e(a.customer)} <small>${(a.phone?"☎ "+e(a.phone)+" ":"")+(a.photo?"📷 ":"")}${e(a.place)} ${e(a.reason)}</small></div>`).join("")}</div>`:"")+
  `<div class="leg">${LEGU}</div><div class="cal wk" data-h0="${h0}" data-h1="${h1}" data-pp="${PP}"><div class="ax"><div class="sp"></div><div class="lb" style="height:${H}px">${hours.map(h=>`<div class="hl" style="top:${(h-h0)*60*PP}px">${p2(h)}:00</div>`).join("")}</div></div><div class="lanes">${lanes}</div></div>`}
 
 /* Dienst-Urlaub: Woche, Monat, Jahr, Urlaub */
-const ppl=()=>vets().filter(p=>p.id);
+const ppl=()=>vets(1).filter(p=>p.id);
 const panc=()=>pday||today();
 function pnav(n){const d=panc();if(vw=="w")pday=addD(d,7*n);else{const x=new Date(d+"T12:00");x.setDate(1);if(vw=="m")x.setMonth(x.getMonth()+n);else x.setFullYear(x.getFullYear()+n);pday=dk(x)}render()}
 function psub(k){vw=k;render()}
@@ -571,8 +576,8 @@ const vAdmV=()=>{const L=live("v").filter(x=>x.status=="approved"&&x.to_date>=to
 /* ---- Auswertung: Arbeitszeit-Streifen ---- */
 const CFGK="ppcfg",PAUSE=30*6e4;
 const cfg=()=>{try{return JSON.parse(localStorage.getItem(CFGK)||"{}")}catch(x){return{}}};
-const autoP=()=>!!cfg().auto;
-function setAuto(v){try{localStorage.setItem(CFGK,JSON.stringify(Object.assign(cfg(),{auto:!!v})))}catch(x){toast("Einstellung nicht speicherbar")}render()}
+const autoP=()=>!!ST("auto",!!cfg().auto);
+function setAuto(v){stAuto(v)}
 const dayMs=d=>new Date(d+"T00:00:00").getTime();
 /* Einträge einer Person und eines Monats, je Tag gruppiert; bei auto werden Pausen unter 30 Min virtuell verlängert */
 function dayRows(u,m,auto){const es=live("t").filter(x=>x.user_id==u&&dk(Date.parse(x.started_at)).slice(0,7)==m).sort((a,b)=>Date.parse(a.started_at)-Date.parse(b.started_at)),g={};
@@ -591,7 +596,7 @@ function extDo(a,b){const A=S.t.find(x=>x.id==a),B=S.t.find(x=>x.id==b);if(!A||!
   L.slice(L.indexOf(B)).forEach(x=>{x.started_at=new Date(Date.parse(x.started_at)+k).toISOString();if(x.ended_at)x.ended_at=new Date(Date.parse(x.ended_at)+k).toISOString();mark(x)});
   toast("Pause auf 30 Minuten verlängert");render();sync()}
 const hmn=m=>{m=Math.round(m);return m>=60?Math.floor(m/60)+":"+p2(m%60)+" h":m+" Min"};
-function stripCard(){const auto=autoP(),R=dayRows(tp,mo,auto),now=Date.now(),P=vets().filter(p=>p.id);
+function stripCard(){const auto=autoP(),R=dayRows(tp,mo,auto),now=Date.now(),P=vets(1).filter(p=>p.id);
   let t0=6,t1=20;R.forEach(r=>{const ds=dayMs(r.d);r.es.forEach(q=>{t0=Math.min(t0,Math.floor((q.s-ds)/36e5));t1=Math.max(t1,Math.min(24,Math.ceil(((q.e==null?now:q.e)-ds)/36e5)))})});
   t0=Math.max(0,t0);if(t1<=t0)t1=t0+1;const n=t1-t0,span=n*60;let all=0;
   const ruler=[...Array(n+1)].map((_,i)=>n<=14||i%2==0?`<span style="left:${i*100/n}%${i==n?";transform:translateX(-100%)":""}">${p2((t0+i)%24)}</span>`:"").join("");
@@ -688,7 +693,7 @@ function splitT(s,en){const r={tot:0,night:0,sun:0,hol:0,hn:[]};let c=s;
    const ov=(p,q)=>Math.max(0,Math.min(b,q)-Math.max(c,p)),len=b-c;r.tot+=len;r.night+=ov(ds,six)+ov(ten,dn);
    if(d0.getDay()==0)r.sun+=len;const hn=holName(dk(ds));if(hn){r.hol+=len;if(!r.hn.includes(hn))r.hn.push(hn)}c=b}
   return r}
-function reportZ(m){const auto=autoP(),out=[];vets().filter(p=>p.id).forEach(p=>{const D=dayRows(p.id,m,auto);if(p.role=="admin"&&!D.length)return;
+function reportZ(m){const auto=autoP(),out=[];vets(1).filter(p=>p.id).forEach(p=>{const D=dayRows(p.id,m,auto);if(p.role=="admin"&&!D.length)return;
   const o={p,rows:[],tot:0,night:0,sun:0,hol:0,open:0,days:D.length};
   D.forEach(r=>r.es.forEach(q=>{if(q.e==null){o.open++;return}const z=splitT(q.s,q.e);o.rows.push({d:r.d,s:q.s,e:q.e,tot:z.tot,night:z.night,sun:z.sun,hol:z.hol,hn:z.hn.join(", ")});o.tot+=z.tot;o.night+=z.night;o.sun+=z.sun;o.hol+=z.hol}));
   out.push(o)});return out}
@@ -747,7 +752,7 @@ document.addEventListener("pointerdown",ev=>{const m=me();if(!m||m.role!="admin"
   if(!lane||!lane.dataset.u||!cal||cal.classList.contains("wk"))return;
   const pp=+cal.dataset.pp,mn=Math.round(+cal.dataset.h0*60+(ev.clientY-lbx.getBoundingClientRect().top)/pp),hit=dutyAt(lane.dataset.u,lane.dataset.d,mn);if(!hit)return;
   dlpEnd();dlp={x:ev.clientX,y:ev.clientY,pid:ev.pointerId,t:setTimeout(()=>{const q=dlp;dlp=null;if(!q)return;
-   de={u:lane.dataset.u,d:lane.dataset.d,k:hit.k,i:hit.i,a:hit.a,b:hit.b};noClick=Infinity;try{navigator.vibrate&&navigator.vibrate(40)}catch(x){}render()},1200)}});
+   de={u:lane.dataset.u,d:lane.dataset.d,k:hit.k,i:hit.i,a:hit.a,b:hit.b};noClick=Infinity;try{navigator.vibrate&&navigator.vibrate(40)}catch(x){}render()},LP())}});
 document.addEventListener("pointermove",ev=>{
   if(dlp&&ev.pointerId==dlp.pid&&Math.hypot(ev.clientX-dlp.x,ev.clientY-dlp.y)>10)dlpEnd();
   if(!dhs||ev.pointerId!=dhs.pid)return;const dy_=ev.clientY-dhs.sy;
@@ -820,7 +825,7 @@ const apptModal=dd=>{const r=ed?S.a.find(x=>x.id==ed):null;if(!r&&!nw)return"";c
   ta=(i,ph,val)=>`<textarea id="${i}" class="ta" rows="1" placeholder="${ph}" oninput="grow(this)">${e(val)}</textarea>`,
   who=(stf&&r&&v.assignee&&vets().some(p=>p.name==v.assignee))?`<select id="aw"><option value="" ${v.assignee?"":"selected"}>Zuständig: offen</option><option ${v.assignee==me().name?"selected":""}>${e(me().name)}</option></select>`
    :`<select id="aw"><option value="">Zuständig: offen</option>${vets().map(p=>`<option ${v.assignee==p.name?"selected":""}>${e(p.name)}</option>`).join("")}</select>`;
-  return `<div class="mo" onclick="if(event.target==this)cancelA()"><div class="card mc" onkeydown="apk(event)" oninput="drSave()" onchange="drSave()"><h2>${r?"Termin ändern":"Neuer Termin"}</h2><div class="row"><input id="ad" type="date" value="${e(v.starts_on)}"><input id="ah" type="time" value="${e((v.starts_at||"").slice(0,5))}"></div><select id="au">${DUR.map(d=>`<option value="${d[0]}" ${(v.duration_min||60)==d[0]?"selected":""}>Dauer: ${d[1]}</option>`).join("")}</select>${ta("ak","Kunde / Betrieb (zuerst Nachname)",v.customer).replace("oninput=\"grow(this)\"","oninput=\"grow(this);sug(this)\" onblur=\"sugOff()\" autocomplete=\"off\"")}<div id="sug" class="sug"></div><input id="ap" type="tel" inputmode="tel" placeholder="Telefonnummer" value="${e(v.phone)}">${ta("ao","Ort",v.place)}${ta("at","Anlass (Tier, Behandlung)",v.reason)}<select id="ar">${PRIO.map(p=>`<option value="${p[0]}" ${(v.prio||"")==p[0]?"selected":""}>Art: ${p[1]}</option>`).join("")}</select>${who}<button onclick="addA()">${r?"Änderung speichern":"Termin speichern"}</button><button class="g" onclick="cancelA()">Abbrechen</button>${r?`<button class="g" onclick="doneBtn('${r.id}')">${r.done?"Erledigt-Haken entfernen":"Als erledigt markieren"}</button><button class="g" onclick="del('a','${r.id}')">Termin löschen</button>`:""}</div></div>`};
+  return `<div class="mo" onclick="if(event.target==this)cancelA()"><div class="card mc" onkeydown="apk(event)" oninput="drSave()" onchange="drSave()"><h2>${r?"Termin ändern":"Neuer Termin"}</h2><div class="row"><input id="ad" type="date" value="${e(v.starts_on)}"><input id="ah" type="time" value="${e((v.starts_at||"").slice(0,5))}"></div><select id="au">${DUR.map(d=>`<option value="${d[0]}" ${(v.duration_min||60)==d[0]?"selected":""}>Dauer: ${d[1]}</option>`).join("")}</select>${ta("ak","Kunde / Betrieb (zuerst Nachname)",v.customer).replace("oninput=\"grow(this)\"","oninput=\"grow(this);sug(this)\" onblur=\"sugOff()\" autocomplete=\"off\"")}<div id="sug" class="sug"></div><input id="ap" type="tel" inputmode="tel" placeholder="Telefonnummer" value="${e(v.phone)}">${ta("ao","Ort",v.place)}${ta("at","Anlass (Tier, Behandlung)",v.reason).replace("oninput=\"grow(this)\"","oninput=\"grow(this);dsug(this)\" onblur=\"dsugOff()\" autocomplete=\"off\"")}<div id="dsug" class="sug"></div><div class="row"><button type="button" class="g" onclick="zetOpen()">📷 Notizzettel fotografieren</button>${r&&r.photo?`<button type="button" class="g" onclick="zetView('${r.id}')">Foto ansehen</button><button type="button" class="g" onclick="if(confirm('Foto vom Termin entfernen?')){zetDel('${r.id}');cancelA()}">Foto entfernen</button>`:""}</div><select id="ar">${prioList().map(p=>`<option value="${p[0]}" ${(v.prio||"")==p[0]?"selected":""}>Art: ${p[1]}</option>`).join("")}</select>${who}<button onclick="addA()">${r?"Änderung speichern":"Termin speichern"}</button><button class="g" onclick="cancelA()">Abbrechen</button>${r?`<button class="g" onclick="doneBtn('${r.id}')">${r.done?"Erledigt-Haken entfernen":"Als erledigt markieren"}</button><button class="g" onclick="del('a','${r.id}')">Termin löschen</button>`:""}</div></div>`};
 /* Kundenvorschläge aus vorhandenen Terminen (wie ein Telefonbuch) */
 let SG=[];
 function sug(t){const box=$("sug");if(!box)return;const q=t.value.trim().toLowerCase();if(!q){box.innerHTML="";SG=[];return}
@@ -885,7 +890,7 @@ document.addEventListener("pointerdown",ev=>{if((!can()&&!isStaff())||drag||rs||
  const el=ev.target.closest&&ev.target.closest("[data-id],[data-dn]");if(!el||!el.closest("#app"))return;
  const a=S.a.find(x=>x.id==(el.dataset.id||el.dataset.dn));if(!a)return;const cal=document.querySelector(".cal");
  drag={el,a,nd:!el.hasAttribute("data-id"),mvd:false,sx:ev.clientX,sy:ev.clientY,x:ev.clientX,y:ev.clientY,grab:ev.clientY-el.getBoundingClientRect().top,dur:dm(a),on:false,pt:ev.pointerType,sl:cal?cal.scrollLeft:0,sY:scrollY,pid:ev.pointerId};
- drag.dt=setTimeout(dDone,1200);
+ drag.dt=setTimeout(dDone,LP());
  if(!drag.nd&&ev.pointerType!="mouse")drag.t=setTimeout(()=>{if(drag&&!drag.on)dstart()},350)});
 document.addEventListener("pointermove",ev=>{if(!drag||ev.pointerId!=drag.pid)return;drag.x=ev.clientX;drag.y=ev.clientY;
  const dd=Math.hypot(drag.x-drag.sx,drag.y-drag.sy);
@@ -915,38 +920,13 @@ document.addEventListener("touchend",ev=>{const q=sw0;sw0=null;if(!q||tab!="a"||
 
 
 
+
 /* ===== Werkzeuge: Formular-Ausfüllhilfe (nur Admin). Alle Daten bleiben auf dem Gerät. ===== */
 const WZF="Helvetica,Arial,sans-serif";
 const wz={list:[],tx:{},shDoc:false,cur:null,mode:"list",pg:0,vals:{},sel:null,arm:null,msg:"",ld:0,rec:null,ocr:null};
-const WORD={erstens:1,zweitens:2,drittens:3,viertens:4,fünftens:5,fuenftens:5,sechstens:6,siebtens:7,siebentens:7,achtens:8,neuntens:9,zehntens:10,elftens:11,zwölftens:12,zwoelftens:12,dreizehntens:13,vierzehntens:14,fünfzehntens:15,sechzehntens:16,siebzehntens:17,achtzehntens:18,neunzehntens:19,zwanzigstens:20};
 const wzN=s=>String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 /* Sprach-Auswertung (reine Funktion): liefert {f:Feld|null,act:"set"|"yes"|"x"|"dash"|"clear",txt} */
-function wzParse(text,fields,curId){
- let t=String(text||"").trim(),f=null,m;
- const low=t.toLowerCase().replace(/[.,!?]+$/,"");
- const w1=low.split(/\s+/)[0].replace(/[.,]/g,"");
- if(WORD[w1]!=null){f=fields.find(x=>x.n==WORD[w1]);t=t.slice(t.search(/\s|$/)).trim()}
- else if((m=/^(?:nummer|punkt|feld)?\s*(\d{1,2})\s*[.:]?(?:\s+|$)/i.exec(t))){f=fields.find(x=>x.n==+m[1]);t=t.slice(m[0].length).trim()}
- if(!f){const tn=wzN(t);const c=fields.filter(x=>x.label&&(tn==wzN(x.label)||tn.startsWith(wzN(x.label)+" "))).sort((a,b)=>b.label.length-a.label.length)[0];
-  if(c){f=c;const k=wzN(c.label).split(" ").length;t=t.split(/\s+/).slice(k).join(" ").trim()}}
- if(!f)f=fields.find(x=>x.id==curId)||null;
- const rn=wzN(t);let act="set";
- if(/^(haken|haekchen|hakchen|abhaken|angehakt)$/.test(rn))act="yes";
- else if(/^(kreuz|ankreuzen|angekreuzt|x)$/.test(rn))act="x";
- else if(/^(leer|strich|minus|durchstreichen)$/.test(rn))act="dash";
- else if(/^(loeschen|entfernen|weg|zuruecksetzen)$/.test(rn))act="clear";
- if(act=="set"&&f&&f.type=="check"&&!rn)act="yes";
- if(act=="set"&&t)t=t.charAt(0).toUpperCase()+t.slice(1);
- return {f,act,txt:t};
-}
 /* Anwenden einer Aktion auf die Werte */
-function wzApply(r){
- const f=r.f;if(!f)return "Kein Feld erkannt";const v=wz.vals,cur=v[f.id];
- if(r.act=="clear"){delete v[f.id];return "Feld "+f.n+" geleert"}
- if(r.act=="dash"){if(f.type=="text")v[f.id]={m:"dash"};return "Feld "+f.n+": Strich"}
- if(f.type=="check"){const mk=r.act=="x"?"x":"yes";if(cur&&cur.m==mk)delete v[f.id];else v[f.id]={m:mk};return "Feld "+f.n+(v[f.id]?(mk=="x"?": Kreuz":": Haken"):": entfernt")}
- if(f.type=="text"){v[f.id]={v:r.txt};return "Feld "+f.n+": "+r.txt}
- return "Feld "+f.n+" ist eine Unterschrift"}
 /* Einpassen: Schrift verkleinern bis Lesbarkeitsgrenze, sonst Überlauf */
 function wzFit(ctx,text,w,h,base){
  const min=Math.max(base*.6,6);
@@ -988,9 +968,9 @@ async function wzPick(inp){
 function wzNext(){const n=(wz.cur.fields.reduce((a,f)=>Math.max(a,f.n),0))+1;return n}
 function wzPlace(ev){
  if(wz.mode!="edit"||!wz.arm)return;const b=ev.currentTarget.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width,y=(ev.clientY-b.top)/b.height,ty=wz.arm;
- const w=ty=="text"?.28:ty=="sig"?.28:.025,h=ty=="text"?.025:ty=="sig"?.06:.018*(b.width/b.height)*1.0;
+ const w=ty=="text"?.28:ty=="sig"?.28:ty=="logo"?.3:.025,h=ty=="text"?.025:ty=="sig"?.06:ty=="logo"?.07:.018*(b.width/b.height)*1.0;
  const f={id:wzId(),page:wz.pg,x:Math.max(0,Math.min(1-w,x-w/2)),y:Math.max(0,Math.min(1-h,y-h/2)),w,h,type:ty,label:"",n:wzNext()};
- wz.cur.fields.push(f);wz.sel=f.id;wz.arm=null;wzDraw();setTimeout(()=>{const i=$("wzl");if(i)i.focus()},30)}
+ wz.cur.fields.push(f);wz.sel=f.id;wz.arm=null;if(ty=="logo")f.label="Logo";wzDraw();setTimeout(()=>{const i=$("wzl");if(i)i.focus()},30)}
 function wzDrag(ev,id,res){
  if(wz.mode!="edit")return;ev.stopPropagation();ev.preventDefault();const f=wz.cur.fields.find(x=>x.id==id),pw=ev.currentTarget.closest(".wzp").getBoundingClientRect(),sx=ev.clientX,sy=ev.clientY,o={x:f.x,y:f.y,w:f.w,h:f.h};let mv=0;
  const el=ev.currentTarget.closest(".wzf");
@@ -999,13 +979,9 @@ function wzDrag(ev,id,res){
   el.style.left=f.x*100+"%";el.style.top=f.y*100+"%";el.style.width=f.w*100+"%";el.style.height=f.h*100+"%"};
  const up=()=>{window.removeEventListener("pointermove",mvf);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);if(!mv||wz.sel!=id){wz.sel=id;wzDraw()}};
  window.addEventListener("pointermove",mvf);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up)}
-function wzTap(id){if(wz.mode!="fill")return;wz.sel=id;const f=wz.cur.fields.find(x=>x.id==id);
- if(f.type=="check"){const c=wz.vals[id];wz.vals[id]=!c?{m:"yes"}:c.m=="yes"?{m:"x"}:null;if(!wz.vals[id])delete wz.vals[id]}
- wzDraw();if(f.type=="sig")wzSig(id);else if(f.type=="text")setTimeout(()=>{const i=$("wzv");if(i){i.focus();i.select()}},30)}
 function wzSet(k,v){const f=wz.cur.fields.find(x=>x.id==wz.sel);if(!f)return;
  if(k=="label"){f.label=v;const t=document.querySelector('.wzf[data-id="'+f.id+'"] .wzt');if(t)t.textContent=f.n+(v?" "+v:"")}
- else if(k=="n"){f.n=+v||f.n}else if(k=="type"){f.type=v;delete wz.vals[f.id];wzDraw()}else if(k=="val"){if(v==="")delete wz.vals[f.id];else wz.vals[f.id]={v};const d=document.querySelector('.wzf[data-id="'+f.id+'"] .wzx');if(d)d.textContent=v}}
-function wzKey(ev){if(ev.key=="Enter"&&!ev.shiftKey){ev.preventDefault();wzSet("val",ev.target.value);const fs=wz.cur.fields.filter(x=>x.type=="text").sort((a,b)=>a.n-b.n),i=fs.findIndex(x=>x.id==wz.sel),nx=fs[i+1];if(nx){wz.pg=nx.page;wz.sel=nx.id;wzDraw();setTimeout(()=>{const q=$("wzv");if(q){q.focus();q.select()}},30)}else{wz.sel=null;wzDraw()}}}
+ else if(k=="n"){f.n=+v||f.n}else if(k=="type"){f.type=v;delete wz.vals[f.id];if(v=="logo"){f.label=f.label||"Logo"}wzDraw()}else if(k=="val"){if(v==="")delete wz.vals[f.id];else wz.vals[f.id]={v};const d=document.querySelector('.wzf[data-id="'+f.id+'"] .wzx');if(d)d.textContent=v}}
 function wzEnterL(ev){if(ev.key=="Enter"){ev.preventDefault();ev.target.blur()}}
 function wzDelF(){wz.cur.fields=wz.cur.fields.filter(f=>f.id!=wz.sel);delete wz.vals[wz.sel];wz.sel=null;wzDraw()}
 async function wzSaveT(copy){const t=wz.cur;if(!t.name)t.name="Vorlage";let nm=t.name;
@@ -1015,7 +991,7 @@ async function wzSaveT(copy){const t=wz.cur;if(!t.name)t.name="Vorlage";let nm=t
   await wzWrite(id,body,isNew);t.dbid=id;t.name=nm;await wzLoad();wz.msg="Vorlage gespeichert"+(wzAdm()?(t.shared?" (für alle sichtbar).":" (nur für dich sichtbar)."):". Sichtbar ist sie zunächst nur für dich und Thomas.");toast("Vorlage gespeichert")}
  catch(x){wz.msg="Speichern fehlgeschlagen: "+x.message}wzDraw()}
 async function wzOpen(id,mode){const it=(wz.list||[]).find(x=>x.id==id);if(!it)return;wz.msg="Lade …";wzDraw();
- try{const d=JSON.parse(await wzGet(id));wz.cur={dbid:id,name:it.name,pages:d.pages,fields:d.fields,shared:it.shared,owner:it.owner};wz.pg=0;wz.mode=mode;wz.sel=null;wz.arm=null;wz.vals={};wz.tx={};wz.msg=""}catch(x){wz.msg="Laden fehlgeschlagen: "+x.message}wzDraw()}
+ try{const d=JSON.parse(await wzGet(id));wz.cur={dbid:id,name:it.name,pages:d.pages,fields:d.fields,shared:it.shared,owner:it.owner};wz.pg=0;wz.mode=mode;wz.sel=null;wz.arm=null;wz.vals={};wz.tx={};wz.msg="";wzPrefill()}catch(x){wz.msg="Laden fehlgeschlagen: "+x.message}wzDraw()}
 async function wzRemove(id){if(!confirm("Wirklich löschen?"))return;try{await wzWrite(id,{deleted:true},false);await wzLoad()}catch(x){wz.msg="Löschen fehlgeschlagen: "+x.message}wzDraw()}
 async function wzShare(id,v){try{await wzWrite(id,{shared:!!v},false);await wzLoad();wz.msg=v?"Jetzt für alle sichtbar.":"Jetzt nur für dich sichtbar."}catch(x){wz.msg="Fehler: "+x.message}wzDraw()}
 async function wzDoc(id,name){wz.msg="Lade …";wzDraw();try{const b64=await wzGet(id),u8=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)),u=URL.createObjectURL(new Blob([u8],{type:"application/pdf"})),a=document.createElement("a");a.href=u;a.download=name.replace(/[^\wäöüÄÖÜß .-]/g,"_")+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);wz.msg=""}catch(x){wz.msg="Laden fehlgeschlagen: "+x.message}wzDraw()}
@@ -1049,14 +1025,16 @@ async function wzDetect(url,tx,n0){
  for(let p0=0;p0<W*H;p0++){if(!B[p0]||vis[p0])continue;let sp=0,x0=W,x1=0,y0=H,y1=0,cnt=0;stk[sp++]=p0;vis[p0]=1;
   while(sp){const p=stk[--sp],px=p%W,py=(p-px)/W;cnt++;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py;
    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=px+dx,ny=py+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=ny*W+nx;if(B[q]&&!vis[q]){vis[q]=1;stk[sp++]=q}}}
-  const bw=x1-x0+1,bh=y1-y0+1;if(bw<R(10)||bh<R(10)||bw>R(32)||bh>R(32)||Math.abs(bw-bh)>Math.max(3,.2*bw)||cnt>.7*bw*bh)continue;
+  const bw=x1-x0+1,bh=y1-y0+1;if(bw<R(10)||bh<R(10)||bw>R(560)||bh>R(140)||cnt>.7*bw*bh)continue;const sqr=bw<=R(32)&&bh<=R(32)&&Math.abs(bw-bh)<=Math.max(3,.2*bw);
   const nr=(xx,yy)=>B[yy*W+xx];
   if(!(nr(x0,y0)&&nr(x1,y0)&&nr(x0,y1)&&nr(x1,y1)))continue;
   let inn=0,tot=0;for(let yy=y0+Math.round(bh*.35);yy<=y1-Math.round(bh*.35);yy++)for(let xx=x0+Math.round(bw*.35);xx<=x1-Math.round(bw*.35);xx++){tot++;if(B[yy*W+xx])inn++}if(tot&&inn/tot>.05)continue;
-  SQ.push({k:"sq",x0,x1,y0,y1})}
+  SQ.push({k:sqr?"sq":"rect",x0,x1,y0,y1})}
  const right=(s)=>{const c=T.filter(i=>i.x>=s.x1-2&&i.cy>=s.y0-6*K&&i.cy<=s.y1+6*K).sort((a,b)=>a.x-b.x);if(!c.length||c[0].x-s.x1>18*K)return "";const ch=[c[0]];for(let k=1;k<c.length&&ch.length<8;k++){if(c[k].x-ch[ch.length-1].r<=12*K)ch.push(c[k]);else break}return words(ch)};
  const out=[];
- F.concat(SQ).forEach(f=>{let type="text",label="";
+ const BX=F.filter(f=>f.k=="box"),iou=(a,b)=>{const ix=Math.max(0,Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0)),iy=Math.max(0,Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0)),I=ix*iy;return I/(((a.x1-a.x0)*(a.y1-a.y0))+((b.x1-b.x0)*(b.y1-b.y0))-I||1)};
+ SQ.filter(s=>s.k=="rect").forEach(s=>{if(!BX.some(b=>iou(b,s)>.5)){s.k="box";F.push(s)}});
+ F.concat(SQ.filter(s=>s.k=="sq")).forEach(f=>{let type="text",label="";
   if(f.k=="sq"){type="check";label=right(f)||left(f.x0,f.y0-6*K,f.y1+6*K)}
   else if(f.k=="line"){label=left(f.x0,f.y0+4*K,f.y1+3*K)||below(f.x0,f.x1,f.ly)}
   else label=left(f.x0,f.y0,f.y1)||above(f.x0,f.x1,f.y0);
@@ -1086,21 +1064,14 @@ function wzSig(id){
  $("wzs0").onclick=()=>{x.clearRect(0,0,c.width,c.height);any=0};$("wzs1").onclick=()=>o.remove();
  $("wzs2").onclick=()=>{if(any)wz.vals[id]={img:c.toDataURL("image/png")};o.remove();wzDraw()}}
 /* Diktat: ein Knopfdruck = eine Aussage, kein Dauerhören */
-function wzMic(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){wz.msg="Diktat wird von diesem Browser nicht unterstützt.";return wzDraw()}
- if(wz.rec){try{wz.rec.stop()}catch(x){}return}
- const r=new SR();r.lang="de-DE";r.continuous=false;r.interimResults=false;wz.rec=r;
- r.onresult=ev=>{const t=ev.results[0][0].transcript;const p=wzParse(t,wz.cur.fields,wz.sel);wz.msg=wzApply(p);if(p.f){wz.sel=p.f.id;wz.pg=p.f.page}wzDraw()};
- r.onerror=ev=>{wz.msg="Diktat: "+(ev.error=="not-allowed"?"Mikrofon nicht erlaubt":ev.error)};r.onend=()=>{wz.rec=null;wzDraw()};
- try{r.start();wz.msg="Ich höre zu … (eine Aussage, z. B. „zehntens Haken“)"}catch(x){wz.rec=null;wz.msg="Diktat konnte nicht starten"}wzDraw()}
-function wzSay(){const t=prompt("Test: gesprochenen Text eingeben");if(t!=null){const p=wzParse(t,wz.cur.fields,wz.sel);wz.msg=wzApply(p);if(p.f)wz.sel=p.f.id;wzDraw()}}
 /* PDF-Export: Seiten als JPEG, Beiblatt bei Überlauf */
 const wzFont=(x,s,b)=>{x.font=(b?"bold ":"")+s+"px "+WZF};
 async function wzRender(){
  const t=wz.cur,out=[],over=[];
  for(let pi=0;pi<t.pages.length;pi++){const im=await wzImgLoad(t.pages[pi]),W=im.naturalWidth,H=im.naturalHeight,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(im,0,0);
-  for(const f of t.fields.filter(q=>q.page==pi)){const v=wz.vals[f.id];if(!v)continue;const fx=f.x*W,fy=f.y*H,fw=f.w*W,fh=f.h*H;x.fillStyle=x.strokeStyle="#111";
-   if(f.type=="sig"&&v.img){const g=await wzImgLoad(v.img),k=Math.min(fw/g.width,fh/g.height);x.drawImage(g,fx+(fw-g.width*k)/2,fy+(fh-g.height*k)/2,g.width*k,g.height*k)}
+  for(const f of t.fields.filter(q=>q.page==pi)){const v=wz.vals[f.id]||(f.type=="logo"?{m:"logo"}:null);if(!v)continue;const fx=f.x*W,fy=f.y*H,fw=f.w*W,fh=f.h*H;x.fillStyle=x.strokeStyle="#111";
+   if(f.type=="logo"){const g=await wzImgLoad(LOGO),k=Math.min(fw/g.width,fh/g.height);x.drawImage(g,fx+(fw-g.width*k)/2,fy+(fh-g.height*k)/2,g.width*k,g.height*k)}
+   else if(f.type=="sig"&&v.img){const g=await wzImgLoad(v.img),k=Math.min(fw/g.width,fh/g.height);x.drawImage(g,fx+(fw-g.width*k)/2,fy+(fh-g.height*k)/2,g.width*k,g.height*k)}
    else if(f.type=="check"){x.lineWidth=Math.max(2,Math.min(fw,fh)*.12);x.lineCap="round";x.lineJoin="round";const m=Math.min(fw,fh)*.15;x.beginPath();if(v.m=="x"){x.moveTo(fx+m,fy+m);x.lineTo(fx+fw-m,fy+fh-m);x.moveTo(fx+fw-m,fy+m);x.lineTo(fx+m,fy+fh-m)}else{x.moveTo(fx+m,fy+fh*.55);x.lineTo(fx+fw*.4,fy+fh-m);x.lineTo(fx+fw-m,fy+m)}x.stroke()}
    else if(f.type=="text"&&v.m=="dash"){x.lineWidth=Math.max(1.5,fh*.07);x.beginPath();x.moveTo(fx+fw*.1,fy+fh*.55);x.lineTo(fx+fw*.9,fy+fh*.55);x.stroke()}
    else if(f.type=="text"&&v.v){const pad=fh*.06,r=wzFit(x,v.v,fw-2*pad,fh-pad,wzBase(fh,W));x.textBaseline="alphabetic";
@@ -1129,24 +1100,6 @@ async function wzExport(){
   wz.msg="PDF erzeugt"+(r.over?" – "+r.over+" Feld(er) mit „siehe Anlage“ und Beiblatt":"")+"."+st}
  catch(x){wz.msg="PDF-Fehler: "+x.message}wzDraw()}
 /* Foto auslesen (OCR auf dem Gerät; Bibliothek wird zur Laufzeit geladen) */
-function wzAssign(text,fields){
- const lines=String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean),res={};
- const kv=l=>{const m=/^([^:]{2,40}):\s*(.+)$/.exec(l);return m?[wzN(m[1]),m[2].trim()]:null};
- fields.filter(f=>f.type=="text"&&f.label).forEach(f=>{const ln=wzN(f.label);
-  for(let i=0;i<lines.length;i++){const p=kv(lines[i]);if(p&&(p[0]==ln||p[0].includes(ln)||ln.includes(p[0]))){res[f.id]=p[1];return}}
-  for(let i=0;i<lines.length;i++){if(wzN(lines[i])==ln&&lines[i+1]){res[f.id]=lines[i+1];return}}
-  const all=lines.join(" ");let m;
-  if(/chip|transponder/.test(ln)&&(m=/\b(\d{15})\b/.exec(all.replace(/[\s.]/g,""))))res[f.id]=m[1];
-  else if(/lebensnummer|ueln/.test(ln)&&(m=/\b(\d{3}[A-Z0-9]{12})\b/.exec(all.replace(/\s/g,""))))res[f.id]=m[1];
-  else if(/geburt/.test(ln)&&(m=/\b(\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2}))\b/.exec(all)))res[f.id]=m[1];
-  else if(/plz|postleitzahl/.test(ln)&&(m=/\b(\d{5})\b/.exec(all)))res[f.id]=m[1]});
- return res}
-async function wzOcr(inp){
- const f=inp.files&&inp.files[0];if(!f)return;wz.msg="Lese Foto auf dem Gerät … (beim ersten Mal wird das Lesemodul geladen, das braucht Internet)";wzDraw();
- try{await wzScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");const u=await wzShrink(await wzRead(f),2000),r=await Tesseract.recognize(u,"deu"),pr=wzAssign(r.data.text,wz.cur.fields);
-  wz.ocr={text:r.data.text,pr};wz.msg=Object.keys(pr).length+" Felder erkannt – bitte prüfen."}catch(x){wz.msg="Foto lesen fehlgeschlagen: "+x.message}
- inp.value="";wzDraw()}
-function wzOcrOk(){const o=wz.ocr;if(!o)return;wz.cur.fields.forEach(f=>{const i=$("wzo"+f.id);if(i&&i.value.trim())wz.vals[f.id]={v:i.value.trim()}});wz.ocr=null;wz.msg="Übernommen – jedes Feld kann nun einzeln geändert werden.";wzDraw()}
 /* Zeichnen */
 function wzDraw(){
  const R=$("wz");if(!R||tab!="w")return;
@@ -1157,26 +1110,318 @@ function wzDraw(){
   const row=(t,btns)=>`<div class="wzr"><b>${e(t.name)}</b><span class="mu"> ${t.owner_name?e(t.owner_name)+" · ":""}${t.shared?"für alle sichtbar":"privat"}</span>${wzAdm()?`<label class="mu" style="display:block"><input type="checkbox" ${t.shared?"checked":""} onchange="wzShare('${t.id}',this.checked)"> für alle sichtbar</label>`:""}<div class="row">${btns}</div></div>`;
   R.innerHTML=head+`<div class="card"><div class="row"><h2 style="flex:1;margin:0">Neues Formular</h2><button class="g" onclick="wz.lt=Date.now();wz.msg='';wzLoad().then(wzDraw)">Aktualisieren</button></div><p class="mu">PDF (auch eingescannt) oder Foto laden. Die App schlägt Textfelder (Linien), Kästchen und Namen vor, die du danach änderst.</p><input type="file" id="wzf" accept="application/pdf,image/*" onchange="wzPick(this)"></div><div class="card"><h2>Vorlagen</h2>${tp.length?tp.map(t=>row(t,`<button onclick="wzOpen('${t.id}','fill')">Ausfüllen</button><button class="g" onclick="wzOpen('${t.id}','edit')">Felder ändern</button>${wzMine(t)?`<button class="g" onclick="wzRemove('${t.id}')">Löschen</button>`:""}`)).join(""):`<p class="mu">Noch keine Vorlage gespeichert.</p>`}</div><div class="card"><h2>Fertige Dokumente</h2>${dc.length?dc.map(t=>row(t,`<button onclick="wzDoc('${t.id}','${e(t.name).replace(/'/g,"")}')">Öffnen / Herunterladen</button>${wzMine(t)?`<button class="g" onclick="wzRemove('${t.id}')">Löschen</button>`:""}`)).join(""):`<p class="mu">Noch keine Dokumente gespeichert.</p>`}</div>`;return}
  const t=wz.cur,ed=wz.mode=="edit",fl=t.fields.filter(f=>f.page==wz.pg),sel=t.fields.find(f=>f.id==wz.sel);
- const bar=ed?`<div class="row"><button class="${wz.arm=="text"?"":"g"}" onclick="wz.arm='text';wzDraw()">+ Textfeld</button><button class="${wz.arm=="check"?"":"g"}" onclick="wz.arm='check';wzDraw()">+ Kästchen</button><button class="${wz.arm=="sig"?"":"g"}" onclick="wz.arm='sig';wzDraw()">+ Unterschrift</button></div><div class="row"><button class="g" onclick="wzAuto()">Felder dieser Seite neu vorschlagen</button><button class="g" onclick="wzOcrNames()">Namen aus Text lesen (Foto/Scan)</button></div><div class="row"><button class="g" onclick="wzDelPage()">Alle Felder dieser Seite löschen</button><button class="g" onclick="wzExpF()">Felder exportieren</button><label class="g" style="cursor:pointer;padding:8px 12px;border:1px solid var(--bd);border-radius:8px">Felder importieren<input type="file" accept=".json,application/json" style="display:none" onchange="wzImpF(this)"></label></div>`
-  :`<div class="row"><button class="${wz.rec?"":"g"}" onclick="wzMic()">${wz.rec?"■ Aufnahme beenden":"🎤 Diktieren"}</button><button class="g" onclick="wzAllDash()">Leere Felder: Strich</button><button class="g" onclick="wzClear()">Eingaben löschen</button></div><div class="row"><label class="mu">Foto auslesen: <input type="file" accept="image/*" capture="environment" onchange="wzOcr(this)"></label></div>`;
+ const bar=ed?`<div class="row"><button class="${wz.arm=="logo"?"":"g"}" onclick="wz.arm='logo';wzDraw()">+ Logo</button><button class="g" onclick="wzNumber()">Durchnummerieren</button></div><div class="row"><button class="${wz.arm=="text"?"":"g"}" onclick="wz.arm='text';wzDraw()">+ Textfeld</button><button class="${wz.arm=="check"?"":"g"}" onclick="wz.arm='check';wzDraw()">+ Kästchen</button><button class="${wz.arm=="sig"?"":"g"}" onclick="wz.arm='sig';wzDraw()">+ Unterschrift</button></div><div class="row"><button class="g" onclick="wzAuto()">Felder dieser Seite neu vorschlagen</button><button class="g" onclick="wzOcrNames()">Namen aus Text lesen (Foto/Scan)</button></div><div class="row"><button class="g" onclick="wzDelPage()">Alle Felder dieser Seite löschen</button><button class="g" onclick="wzExpF()">Felder exportieren</button><label class="g" style="cursor:pointer;padding:8px 12px;border:1px solid var(--bd);border-radius:8px">Felder importieren<input type="file" accept=".json,application/json" style="display:none" onchange="wzImpF(this)"></label></div>`
+  :`<div class="row"><button class="${wz.recOn?"":"g"}" onclick="wzMic()" id="wzmic">${wz.recOn?"■ Aufnahme beenden":"🎤 Diktieren"}</button><button class="g" onclick="wzAllDash()">Leere Felder: Strich</button><button class="g" onclick="wzClear()">Eingaben löschen</button></div><div class="row"><button class="g" onclick="phStart('lines')">Foto übernehmen</button><button class="g" onclick="phStart('form')">Ausgefülltes Formular fotografieren</button>${wzAdm()?`<button class="g" onclick="wzDefOpen()">Standards speichern</button>`:""}</div>${wz.defOpen?wzDefCard():""}`;
  const pgs=t.pages.length>1?`<div class="row">${t.pages.map((_,i)=>`<button class="${i==wz.pg?"":"g"}" onclick="wz.pg=${i};wzDraw()">Seite ${i+1}</button>`).join("")}</div>`:"";
  const fh=fl.map(f=>{const v=wz.vals[f.id];let inner="";
-  if(v){if(f.type=="check")inner=`<span class="wzk">${v.m=="x"?"✗":"✓"}</span>`;else if(f.type=="sig")inner=v.img?`<img src="${v.img}">`:"";else inner=v.m=="dash"?`<span class="wzx">—</span>`:`<span class="wzx">${e(v.v||"")}</span>`}
-  const lab=ed||wz.mode=="fill"?`<span class="wzt">${f.n}${f.label?" "+e(f.label):""}</span>`:"";
-  return `<div class="wzf ${f.type} ${f.id==wz.sel?"sel":""}" data-id="${f.id}" style="left:${f.x*100}%;top:${f.y*100}%;width:${f.w*100}%;height:${f.h*100}%" ${ed?`onpointerdown="wzDrag(event,'${f.id}',0)"`:`onclick="wzTap('${f.id}')"`}>${lab}${inner}${ed&&f.id==wz.sel?`<i class="wzh" onpointerdown="wzDrag(event,'${f.id}',1)"></i>`:""}</div>`}).join("");
+  if(f.type=="logo")inner=`<img src="${LOGO}">`;
+  else if(f.type=="check"){if(v)inner=`<span class="wzk">${v.m=="x"?"✗":"✓"}</span>`}
+  else if(f.type=="sig"){if(v&&v.img)inner=`<img src="${v.img}">`}
+  else if(!ed){inner=(v&&v.m=="dash"?`<i class="wzds"></i>`:"")+`<textarea class="wzin" rows="1" spellcheck="false" autocomplete="off" data-id="${f.id}" oninput="wzIn(this)" onfocus="wzFoc('${f.id}')" onkeydown="wzKey(event,this)" oncontextmenu="return wzCtx(event,'${f.id}')" onpointerup="wzPu(event,'${f.id}')">${e(v&&v.v||"")}</textarea>`}
+  else if(v&&v.v)inner=`<span class="wzx">${e(v.v)}</span>`;
+  const lab=ed?`<span class="wzt">${f.n}${f.label?" "+e(f.label):""}</span>`:wz.mode=="fill"?`<span class="wzt" title="${e(f.label)}">${f.n}</span>`:"";
+  return `<div class="wzf ${f.type} ${f.id==wz.sel?"sel":""}" data-id="${f.id}" style="left:${f.x*100}%;top:${f.y*100}%;width:${f.w*100}%;height:${f.h*100}%" ${ed?`onpointerdown="wzDrag(event,'${f.id}',0)"`:f.type=="check"?`onclick="wzCheck('${f.id}')"`:f.type=="sig"?`onclick="wzSig('${f.id}')"`:""}>${lab}${inner}${ed&&f.id==wz.sel?`<i class="wzh" onpointerdown="wzDrag(event,'${f.id}',1)"></i>`:""}</div>`}).join("");
  let pan="";
- if(ed&&sel)pan=`<div class="card"><b>Feld ${sel.n}</b><div class="row"><input id="wzl" placeholder="Bezeichnung (z. B. Allgemeine Untersuchung)" value="${e(sel.label)}" oninput="wzSet('label',this.value)" onkeydown="wzEnterL(event)" style="flex:1"><input type="number" style="width:70px" value="${sel.n}" onchange="wzSet('n',this.value)" title="Nummer"><select onchange="wzSet('type',this.value)"><option value="text" ${sel.type=="text"?"selected":""}>Text</option><option value="check" ${sel.type=="check"?"selected":""}>Kästchen</option><option value="sig" ${sel.type=="sig"?"selected":""}>Unterschrift</option></select></div><button class="g" onclick="wzDelF()">Feld löschen</button></div>`;
- if(!ed&&sel&&sel.type=="text"){const v=wz.vals[sel.id];pan=`<div class="card"><b>Feld ${sel.n}${sel.label?" – "+e(sel.label):""}</b><textarea id="wzv" rows="2" oninput="wzSet('val',this.value)" onkeydown="wzKey(event)">${v&&v.v?e(v.v):""}</textarea><p class="mu">Enter = nächstes Feld (Shift+Enter = neue Zeile)</p></div>`}
- if(!ed&&sel&&sel.type=="check")pan=`<div class="card"><b>Feld ${sel.n}${sel.label?" – "+e(sel.label):""}</b><p class="mu">Antippen wechselt: Haken → Kreuz → leer.</p></div>`;
- let oc="";if(wz.ocr){oc=`<div class="card"><b>Erkannt – bitte prüfen</b>${t.fields.filter(f=>f.type=="text").map(f=>`<div class="row"><span style="min-width:110px">${f.n} ${e(f.label)}</span><input id="wzo${f.id}" value="${e(wz.ocr.pr[f.id]||"")}" style="flex:1"></div>`).join("")}<details><summary class="mu">Gelesener Rohtext</summary><pre style="white-space:pre-wrap">${e(wz.ocr.text)}</pre></details><div class="row"><button onclick="wzOcrOk()">Übernehmen</button><button class="g" onclick="wz.ocr=null;wzDraw()">Verwerfen</button></div></div>`}
- R.innerHTML=head+`<div class="card"><div class="row"><input id="wzn" value="${e(t.name)}" oninput="wz.cur.name=this.value" style="flex:1"><button class="g" onclick="wzClose()">Schließen</button></div><div class="row">${ed?`${wzAdm()?`<label class="mu"><input type="checkbox" ${t.shared?"checked":""} onchange="wz.cur.shared=this.checked"> Vorlage für alle sichtbar</label>`:""}<button onclick="wzSaveT(0)">Vorlage speichern</button><button class="g" onclick="wzSaveT(1)">Als neue Vorlage</button><button class="g" onclick="wz.mode='fill';wz.sel=null;wz.arm=null;wzDraw()">Zum Ausfüllen</button>`:`${wzAdm()?`<label class="mu"><input type="checkbox" ${wz.shDoc?"checked":""} onchange="wz.shDoc=this.checked"> Dokument für alle sichtbar</label>`:""}<button onclick="wzExport()">Als PDF speichern</button><button class="g" onclick="wz.mode='edit';wz.sel=null;wzDraw()">Felder ändern</button>`}</div>${pgs}${bar}</div>`+pan+oc+`<div class="wzp ${wz.arm?"arm":""}" onclick="wzPlace(event)"><img src="${t.pages[wz.pg]}" draggable="false">${fh}</div>`;
- window.scrollTo(sx,sy)}
+ if(ed&&sel)pan=`<div class="card"><b>Feld ${sel.n}</b><div class="row"><input id="wzl" placeholder="Bezeichnung (z. B. Allgemeine Untersuchung)" value="${e(sel.label)}" oninput="wzSet('label',this.value)" onkeydown="wzEnterL(event)" style="flex:1"><input type="number" style="width:70px" value="${sel.n}" onchange="wzSet('n',this.value)" title="Nummer"><select onchange="wzSet('type',this.value)"><option value="text" ${sel.type=="text"?"selected":""}>Text</option><option value="check" ${sel.type=="check"?"selected":""}>Kästchen</option><option value="sig" ${sel.type=="sig"?"selected":""}>Unterschrift</option><option value="logo" ${sel.type=="logo"?"selected":""}>Praxislogo</option></select></div><button class="g" onclick="wzDelF()">Feld löschen</button></div>`;
+ let oc="";
+ R.innerHTML=head+`<div class="card"><div class="row"><input id="wzn" value="${e(t.name)}" oninput="wz.cur.name=this.value" style="flex:1"><button class="g" onclick="wzClose()">Schließen</button></div><div class="row">${ed?`${wzAdm()?`<label class="mu"><input type="checkbox" ${t.shared?"checked":""} onchange="wz.cur.shared=this.checked"> Vorlage für alle sichtbar</label>`:""}<button onclick="wzSaveT(0)">Vorlage speichern</button><button class="g" onclick="wzSaveT(1)">Als neue Vorlage</button><button class="g" onclick="wz.mode='fill';wz.sel=null;wz.arm=null;wzPrefill();wzDraw()">Zum Ausfüllen</button>`:`${wzAdm()?`<label class="mu"><input type="checkbox" ${wz.shDoc?"checked":""} onchange="wz.shDoc=this.checked"> Dokument für alle sichtbar</label>`:""}<button onclick="wzExport()">Als PDF speichern</button><button class="g" onclick="wz.mode='edit';wz.sel=null;wzDraw()">Felder ändern</button>`}</div>${pgs}${bar}</div>`+pan+oc+`<div class="wzp ${wz.arm?"arm":""}" onclick="wzPlace(event)"><img src="${t.pages[wz.pg]}" draggable="false">${fh}</div>`;
+ window.scrollTo(sx,sy);wzFitIn()}
 
 function wzDelPage(){const n=wz.cur.fields.filter(f=>f.page==wz.pg).length;if(!n||!confirm(n+" Felder auf dieser Seite löschen?"))return;wz.cur.fields=wz.cur.fields.filter(f=>f.page!=wz.pg);wz.sel=null;wz.msg=n+" Felder gelöscht";wzDraw()}
 function wzExpF(){const o={praxisplaner_felder:1,name:wz.cur.name,seiten:wz.cur.pages.length,fields:wz.cur.fields.map(f=>({page:f.page,x:+f.x.toFixed(5),y:+f.y.toFixed(5),w:+f.w.toFixed(5),h:+f.h.toFixed(5),type:f.type,label:f.label,n:f.n}))},u=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=(wz.cur.name||"Formular").replace(/[^\wäöüÄÖÜß -]/g,"_")+"_felder.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);wz.msg="Felder-Datei gespeichert (enthält nur Positionen und Namen, keine Seiteninhalte).";wzDraw()}
 async function wzImpF(inp){const f=inp.files&&inp.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o.fields||!Array.isArray(o.fields))throw new Error("keine Felder-Datei");
   if(wz.cur.fields.length&&!confirm("Es gibt schon "+wz.cur.fields.length+" Felder. Diese durch die "+o.fields.length+" aus der Datei ersetzen?")){inp.value="";return}
   const np=wz.cur.pages.length;wz.cur.fields=o.fields.filter(q=>q.page>=0&&q.page<np&&q.w>0&&q.h>0).map((q,i)=>({id:wzId(),page:q.page|0,x:+q.x,y:+q.y,w:+q.w,h:+q.h,type:["text","check","sig"].includes(q.type)?q.type:"text",label:String(q.label||""),n:+q.n||i+1}));wz.sel=null;wz.msg=wz.cur.fields.length+" Felder importiert. Bitte prüfen."}catch(x){wz.msg="Import fehlgeschlagen: "+x.message}inp.value="";wzDraw()}
+
+/* ===== V25: Direkteingabe im Feld, Diktat-Sitzung, Nummerierung, Standardwerte ===== */
+const WORD={erstens:1,zweitens:2,drittens:3,viertens:4,fünftens:5,fuenftens:5,sechstens:6,siebtens:7,siebentens:7,achtens:8,neuntens:9,zehntens:10,elftens:11,zwölftens:12,zwoelftens:12,dreizehntens:13,vierzehntens:14,fünfzehntens:15,sechzehntens:16,siebzehntens:17,achtzehntens:18,neunzehntens:19,zwanzigstens:20};
+function wzParse(text,fields,curId){
+ let t=String(text||"").trim(),f=null,m,exp=false;
+ const low0=wzN(t);
+ if(/^(naechster|naechstes|weiter)( punkt| feld)?$/.test(low0))return {f:null,act:"next",txt:"",exp:false};
+ if(/^(vorheriger|voriger|zurueck)( punkt| feld)?$/.test(low0))return {f:null,act:"prev",txt:"",exp:false};
+ const w1=t.toLowerCase().replace(/[.,!?]+$/,"").split(/\s+/)[0].replace(/[.,]/g,"");
+ if(WORD[w1]!=null){f=fields.find(x=>x.n==WORD[w1]);exp=!!f;t=t.slice(t.search(/\s|$/)).trim()}
+ else if((m=/^(?:nummer|punkt|feld)?\s*(\d{1,2})\s*[.:]?(?:\s+|$)/i.exec(t))){f=fields.find(x=>x.n==+m[1]);exp=!!f;t=t.slice(m[0].length).trim()}
+ if(!f){const tn=wzN(t);const c=fields.filter(x=>x.label&&(tn==wzN(x.label)||tn.startsWith(wzN(x.label)+" "))).sort((a,b)=>b.label.length-a.label.length)[0];
+  if(c){f=c;exp=true;const k=wzN(c.label).split(" ").length;t=t.split(/\s+/).slice(k).join(" ").trim()}}
+ if(!f)f=fields.find(x=>x.id==curId)||null;
+ const rn=wzN(t);let act="set";
+ if(/^(haken|haekchen|hakchen|abhaken|angehakt)$/.test(rn))act="yes";
+ else if(/^(kreuz|ankreuzen|angekreuzt|x)$/.test(rn))act="x";
+ else if(/^(leer|strich|minus|durchstreichen)$/.test(rn))act="dash";
+ else if(/^(loeschen|entfernen|weg|zuruecksetzen)$/.test(rn))act="clear";
+ if(act=="set"&&f&&f.type=="check"&&!rn)act="yes";
+ if(act=="set"&&f&&f.type=="text"&&!rn&&exp)act="goto";
+ if(act!="set")t="";
+ if(act=="set"&&t)t=t.charAt(0).toUpperCase()+t.slice(1);
+ return {f,act,txt:t,exp};
+}
+const wzTexts=()=>wz.cur.fields.filter(f=>f.type=="text").sort((a,b)=>a.n-b.n);
+function wzApply(r){
+ const v=wz.vals;
+ if(r.act=="next"||r.act=="prev"){const fs=wzTexts(),i=fs.findIndex(x=>x.id==wz.sel),n=fs[r.act=="next"?i+1:(i<0?0:i-1)];if(!n)return "Kein weiteres Feld";wz.sel=n.id;wz.pg=n.page;return "Weiter zu Feld "+n.n}
+ const f=r.f;if(!f)return "Kein Feld erkannt";const cur=v[f.id];
+ if(r.act=="goto"){wz.sel=f.id;wz.pg=f.page;return "Feld "+f.n}
+ if(r.act=="clear"){delete v[f.id];return "Feld "+f.n+" geleert"}
+ if(r.act=="dash"){if(f.type=="text"){v[f.id]={m:"dash"};wz.sel=f.id;wz.pg=f.page}return "Feld "+f.n+": Strich"}
+ if(f.type=="check"){const mk=r.act=="x"?"x":"yes";if(cur&&cur.m==mk)delete v[f.id];else v[f.id]={m:mk};wz.pg=f.page;return "Feld "+f.n+(v[f.id]?(mk=="x"?": Kreuz":": Haken"):": entfernt")}
+ if(f.type=="text"){const old=cur&&cur.v&&!r.exp?cur.v+" ":"";v[f.id]={v:old+r.txt};wz.sel=f.id;wz.pg=f.page;return "Feld "+f.n+": "+v[f.id].v}
+ return "Feld "+f.n+" ist eine Unterschrift"}
+function wzIn(el){const id=el.dataset.id;if(el.value==="")delete wz.vals[id];else wz.vals[id]={v:el.value};const d=el.parentNode.querySelector(".wzds");if(d)d.remove()}
+function wzFoc(id){wz.sel=id;document.querySelectorAll(".wzf.sel").forEach(x=>x.classList.remove("sel"));const p=document.querySelector('.wzf[data-id="'+id+'"]');if(p)p.classList.add("sel")}
+function wzFocus(id,kb){wzFoc(id);const p=document.querySelector('.wzf[data-id="'+id+'"]');if(!p)return;const el=p.querySelector(".wzin");
+ if(kb&&el){try{el.focus({preventScroll:true});el.setSelectionRange(el.value.length,el.value.length)}catch(x){}}
+ try{p.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}}
+function wzGo(dir){const fs=wzTexts(),i=fs.findIndex(x=>x.id==wz.sel),n=fs[dir>0?i+1:i-1];
+ if(!n){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();wz.msg="Das war das letzte Textfeld";wzFoc("");return}
+ const kb=!wz.recOn;
+ if(n.page!=wz.pg){wz.pg=n.page;wz.sel=n.id;wzDraw();setTimeout(()=>wzFocus(n.id,kb),30)}else wzFocus(n.id,kb)}
+function wzKey(ev,el){if(ev.key=="Enter"&&!ev.shiftKey){ev.preventDefault();wzIn(el);wzGo(1)}}
+function wzCtx(ev,id){ev.preventDefault();wzDictate(id);return false}
+let wzTap1=null;
+function wzPu(ev,id){if(ev.pointerType!="touch")return;const n=Date.now();if(wzTap1&&wzTap1.id==id&&n-wzTap1.t<380){wzTap1=null;const el=ev.target;if(el&&el.blur)el.blur();wzDictate(id)}else wzTap1={id,t:n}}
+function wzCheck(id){const c=wz.vals[id];wz.vals[id]=!c?{m:"yes"}:c.m=="yes"?{m:"x"}:null;if(!wz.vals[id])delete wz.vals[id];wzDraw()}
+function wzDictate(id){wzFoc(id);wz.sel=id;if(!wz.recOn)wzMicStart();else wzDraw()}
+/* Diktat: nur auf Knopfdruck, endet mit „Aufnahme beenden“ oder nach 60 s ohne Sprache */
+const wzSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+function wzMic(){if(wz.recOn)wzMicStop();else wzMicStart()}
+function wzMicStop(){wz.recOn=false;if(wz.rec){try{wz.rec.stop()}catch(x){}}wz.rec=null;wz.msg="Aufnahme beendet";wzDraw()}
+function wzMicStart(){if(!wzSR()){wz.msg="Diktat wird von diesem Browser nicht unterstützt.";return wzDraw()}wz.recOn=true;wz.recLast=Date.now();wz.msg="Aufnahme läuft … sprich das Feld an („zehntens“, „nächster Punkt“) oder diktiere in das markierte Feld.";wzDraw();wzListen()}
+function wzListen(){if(!wz.recOn)return;const SR=wzSR(),r=new SR();r.lang="de-DE";r.continuous=false;r.interimResults=false;wz.rec=r;
+ r.onresult=ev=>{wz.recLast=Date.now();const t=ev.results[0][0].transcript,p=wzParse(t,wz.cur.fields,wz.sel);wz.msg="„"+t+"“ → "+wzApply(p);wzDraw();if(wz.sel)setTimeout(()=>wzFocus(wz.sel,false),30)};
+ r.onerror=ev=>{if(ev.error=="no-speech"||ev.error=="aborted")return;wz.recOn=false;wz.msg="Diktat: "+(ev.error=="not-allowed"?"Mikrofon nicht erlaubt":ev.error);wzDraw()};
+ r.onend=()=>{wz.rec=null;if(wz.recOn&&Date.now()-wz.recLast<60000)setTimeout(wzListen,150);else if(wz.recOn){wz.recOn=false;wz.msg="Aufnahme nach 60 Sekunden ohne Sprache beendet";wzDraw()}};
+ try{r.start()}catch(x){wz.recOn=false;wz.msg="Diktat konnte nicht starten";wzDraw()}}
+/* Eingabefelder auf iPhone-taugliche Schriftgröße (16 px, sonst zoomt Safari) skalieren */
+function wzFitIn(){const W=(document.querySelector(".wzp")||{}).clientWidth||800;document.querySelectorAll(".wzin").forEach(el=>{const p=el.parentNode,h=p.clientHeight||20,want=Math.max(7,Math.min(h*.72,W*.024)),s=Math.min(1,want/16);
+ el.style.fontSize="16px";if(s<1){el.style.width=(100/s)+"%";el.style.height=(100/s)+"%";el.style.transform="scale("+s+")";el.style.transformOrigin="0 0"}else{el.style.width="100%";el.style.height="100%"}
+ el.style.lineHeight=s<1?"1.15":"1.15"})}
+/* Durchnummerieren: Seite für Seite, oben nach unten, links nach rechts */
+function wzNumber(){const fs=wz.cur.fields.slice().sort((a,b)=>a.page-b.page||Math.round(a.y/.009)-Math.round(b.y/.009)||a.x-b.x);fs.forEach((f,i)=>f.n=i+1);wz.msg=fs.length+" Felder von 1 bis "+fs.length+" durchnummeriert.";wzDraw()}
+/* Standardwerte (nur Admin legt sie fest; nie Unterschrift) */
+const wzDefs=()=>ST("wzdef",{})||{};
+function wzPrefill(){const D=wzDefs();wz.cur.fields.forEach(f=>{if(f.type!="text"||wz.vals[f.id])return;const k=wzN(f.label);if(k&&D[k]!=null)wz.vals[f.id]={v:D[k].v}})}
+function wzDefOpen(){wz.defOpen=!wz.defOpen;wzDraw()}
+function wzDefCard(){const D=wzDefs(),fl=wz.cur.fields.filter(f=>f.type=="text"&&wz.vals[f.id]&&wz.vals[f.id].v&&f.label);
+ return `<div class="card"><b>Standards für alle Vorlagen</b><p class="mu">Ein Standard füllt in jeder Vorlage das Feld vor, dessen Name genau dem Namen hier entspricht. Die Unterschrift wird nie gespeichert.</p>${fl.length?fl.map(f=>`<div class="row" style="align-items:center"><label class="mu"><input type="checkbox" class="wzdc" data-id="${f.id}"> </label><input class="wzdk" data-id="${f.id}" value="${e(f.label)}" style="flex:1;min-width:110px"><span class="mu" style="flex:2">${e(wz.vals[f.id].v)}</span></div>`).join("")+`<div class="row"><button onclick="wzDefSave()">Ausgewählte speichern</button></div>`:`<p class="mu">Fülle zuerst benannte Textfelder aus (z. B. „Praxis Name“).</p>`}${Object.keys(D).length?`<b>Gespeichert</b>`+Object.keys(D).map(k=>`<div class="row" style="align-items:center"><span style="flex:1">${e(D[k].n||k)}: <span class="mu">${e(D[k].v)}</span></span><button class="g" onclick="wzDefDel('${k}')">Entfernen</button></div>`).join(""):""}</div>`}
+function wzDefSave(){const D=JSON.parse(JSON.stringify(wzDefs()));let n=0;document.querySelectorAll(".wzdc").forEach(c=>{if(!c.checked)return;const id=c.dataset.id,k=document.querySelector('.wzdk[data-id="'+id+'"]').value.trim(),v=wz.vals[id]&&wz.vals[id].v;if(k&&v){D[wzN(k)]={n:k,v};n++}});setPut("wzdef",D);wz.msg=n+" Standard(s) gespeichert. Sie gelten ab jetzt für alle Vorlagen mit gleich benanntem Feld.";wzDraw()}
+function wzDefDel(k){const D=JSON.parse(JSON.stringify(wzDefs()));delete D[k];setPut("wzdef",D);wzDraw()}
+
+/* ===== V25: Foto auslesen (Zeilen umranden, nummerieren, Ziel wählen; alles auf dem Gerät) ===== */
+const ph={on:false,url:null,lines:[],ticks:[],opts:[],apply:null,mode:"lines",msg:"",title:""};
+const PHTESS="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+function phLinesFrom(d,W,H){let L=[];if(d.lines&&d.lines.length)L=d.lines.map(l=>({text:l.text,b:l.bbox}));
+ else if(d.words&&d.words.length){const ws=d.words.filter(w=>w.text.trim()).slice().sort((a,b)=>a.bbox.y0-b.bbox.y0||a.bbox.x0-b.bbox.x0),G=[];ws.forEach(w=>{const cy=(w.bbox.y0+w.bbox.y1)/2,g=G.find(g=>Math.abs(g.cy-cy)<(g.h*.6)&&w.bbox.x0-g.b.x1<40);if(g){g.t.push(w.text);g.b.x1=Math.max(g.b.x1,w.bbox.x1);g.b.y0=Math.min(g.b.y0,w.bbox.y0);g.b.y1=Math.max(g.b.y1,w.bbox.y1);g.h=g.b.y1-g.b.y0;g.cy=(g.b.y0+g.b.y1)/2}else G.push({t:[w.text],b:{x0:w.bbox.x0,x1:w.bbox.x1,y0:w.bbox.y0,y1:w.bbox.y1},h:w.bbox.y1-w.bbox.y0,cy})});L=G.map(g=>({text:g.t.join(" "),b:g.b}))}
+ return L.map(l=>({text:String(l.text||"").replace(/\s+/g," ").trim(),x:l.b.x0/W,y:l.b.y0/H,w:(l.b.x1-l.b.x0)/W,h:(l.b.y1-l.b.y0)/H})).filter(l=>l.text.length>=2&&l.w>0&&l.h>0).map((l,i)=>Object.assign(l,{i:i+1,sel:false,n:""}))}
+async function phOcr(url){if(!window.Tesseract)await wzScript(PHTESS);const im=await wzImgLoad(url),r=await Tesseract.recognize(url,"deu");return phLinesFrom(r.data,im.naturalWidth,im.naturalHeight)}
+/* Entzerren: vier Ecken -> gerades Bild in der Größe der Vorlagenseite */
+function phSolve(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
+ const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/A[i][i]}return x}
+function phHomog(dst,src){const A=[],b=[];for(let i=0;i<4;i++){const [x,y]=dst[i],[u,v]=src[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}return phSolve(A,b)}
+async function phWarp(url,corners,W,H){const im=await wzImgLoad(url),c0=document.createElement("canvas");c0.width=im.naturalWidth;c0.height=im.naturalHeight;const x0=c0.getContext("2d");x0.drawImage(im,0,0);const S=x0.getImageData(0,0,c0.width,c0.height),sw=c0.width,sh=c0.height;
+ const src=corners.map(p=>[p[0]*sw,p[1]*sh]),h=phHomog([[0,0],[W,0],[W,H],[0,H]],src),c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),O=x.createImageData(W,H),o=O.data,s=S.data;
+ for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const d=h[6]*X+h[7]*Y+1,sx=(h[0]*X+h[1]*Y+h[2])/d,sy=(h[3]*X+h[4]*Y+h[5])/d,k=(Y*W+X)*4;
+  if(sx<0||sy<0||sx>=sw-1||sy>=sh-1){o[k]=o[k+1]=o[k+2]=255;o[k+3]=255;continue}
+  const ix=sx|0,iy=sy|0,fx=sx-ix,fy=sy-iy,p=(iy*sw+ix)*4,q=p+sw*4;
+  for(let ch=0;ch<3;ch++)o[k+ch]=(s[p+ch]*(1-fx)+s[p+4+ch]*fx)*(1-fy)+(s[q+ch]*(1-fx)+s[q+4+ch]*fx)*fy;o[k+3]=255}
+ x.putImageData(O,0,0);return c.toDataURL("image/jpeg",.88)}
+/* Zuordnung gescannter Schrift zu Feldern der Vorlage (nur Vorschlag) */
+function phPropose(lines,fields,page){const F=fields.filter(f=>f.page==page&&f.type=="text");
+ lines.forEach(l=>{const cx=l.x+l.w/2,cy=l.y+l.h/2;let best=null,bd=1e9;F.forEach(f=>{const inx=cx>=f.x-.01&&cx<=f.x+f.w+.01,iny=cy>=f.y-f.h*.9&&cy<=f.y+f.h*1.2;if(inx&&iny){const d=Math.abs(cy-(f.y+f.h/2))+Math.abs(cx-(f.x+f.w/2))*.2;if(d<bd){bd=d;best=f}}});if(best){l.n=best.n;l.sel=true}})}
+async function phTicks(url,fields,page){const im=await wzImgLoad(url),c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");x.drawImage(im,0,0);const out=[];
+ fields.filter(f=>f.page==page&&f.type=="check").forEach(f=>{const px=Math.round((f.x+f.w*.2)*c.width),py=Math.round((f.y+f.h*.2)*c.height),pw=Math.max(2,Math.round(f.w*.6*c.width)),pH=Math.max(2,Math.round(f.h*.6*c.height)),d=x.getImageData(px,py,pw,pH).data;let dk=0;for(let i=0;i<d.length;i+=4)if(d[i]*.3+d[i+1]*.59+d[i+2]*.11<140)dk++;const r=dk/(pw*pH);if(r>.1)out.push({id:f.id,n:f.n,label:f.label,r,sel:true})});return out}
+/* Oberfläche */
+function phCss(){if(document.getElementById("phcss"))return;const s=document.createElement("style");s.id="phcss";s.textContent=".phv{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:400;overflow:auto;padding:10px}.phc{background:#fff;border-radius:12px;padding:12px;max-width:1000px;margin:0 auto}.phw{position:relative;border:1px solid #bbb;touch-action:pan-y}.phw img{display:block;width:100%;height:auto}.phb{position:absolute;border:2px solid #1a73e8;background:rgba(26,115,232,.12);font-size:.62rem;color:#0b3d91;font-weight:700;box-sizing:border-box}.phb.on{border-color:#d22;background:rgba(220,40,40,.15)}.phb span{position:absolute;left:0;top:-14px;background:#fff;padding:0 2px}.phr{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap}.phr input.pht{flex:1;min-width:140px}.phr input.phn{width:64px}.phk{position:absolute;border:2px solid #0a8;background:rgba(0,170,130,.18)}";document.head.appendChild(s)}
+async function phStart(mode){phCss();const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;
+  try{const url=await wzShrink(await wzRead(f),2000);phOpen({mode,url,title:mode=="form"?"Ausgefülltes Formular auslesen":"Foto übernehmen",opts:wz.cur.fields.filter(q=>q.type=="text").sort((a,b)=>a.n-b.n).map(q=>({n:q.n,label:q.label})),
+   form:mode=="form"?{fields:wz.cur.fields,page:wz.pg,tpl:wz.cur.pages[wz.pg]}:null,apply:phApplyWz})}catch(x){wz.msg="Foto: "+x.message;wzDraw()}};inp.click()}
+function phApplyWz(rows,ticks){let n=0;const byN={};rows.forEach(r=>{(byN[r.n]=byN[r.n]||[]).push(r.text)});
+ Object.keys(byN).forEach(k=>{const f=wz.cur.fields.find(q=>q.n==+k&&q.type=="text");if(f){wz.vals[f.id]={v:byN[k].join(" ")};n++}});
+ ticks.forEach(t=>{wz.vals[t.id]={m:"yes"}});wz.msg=n+" Textfelder"+(ticks.length?" und "+ticks.length+" Haken":"")+" aus dem Foto übernommen. Bitte prüfen.";wzDraw()}
+/* ph.opts: [{n,label}] mögliche Ziele; cfg.apply(rows[{n,text}],ticks) */
+async function phOpen(cfg){phCss();Object.assign(ph,{on:true,mode:cfg.mode||"lines",url:cfg.url,orig:cfg.url,opts:cfg.opts,apply:cfg.apply,form:cfg.form||null,title:cfg.title||"Foto",lines:[],ticks:[],corners:[],msg:"",step:cfg.form?"corners":"ocr"});
+ if(ph.step=="ocr")await phRunOcr();else phDraw()}
+async function phRunOcr(){ph.step="busy";ph.msg="Lese Foto auf dem Gerät … (beim ersten Mal wird das Lesemodul geladen, das braucht Internet)";phDraw();
+ try{ph.lines=await phOcr(ph.url);if(ph.form){phPropose(ph.lines,ph.form.fields,ph.form.page);ph.ticks=await phTicks(ph.url,ph.form.fields,ph.form.page)}ph.step="list";ph.msg=ph.lines.length+" Textzeilen erkannt"+(ph.form?", "+ph.lines.filter(l=>l.n).length+" davon Feldern zugeordnet":"")+". Zeile antippen = auswählen; Nummer des Zielfelds eintragen."}
+ catch(x){ph.step="list";ph.msg="Lesen fehlgeschlagen: "+x.message}phDraw()}
+function phClose(){ph.on=false;const o=document.getElementById("phv");if(o)o.remove()}
+function phLabel(n){const o=ph.opts.find(x=>x.n==+n);return o?(o.label||"Feld "+o.n):""}
+function phDraw(){let o=document.getElementById("phv");if(!ph.on){if(o)o.remove();return}if(!o){o=document.createElement("div");o.id="phv";o.className="phv";document.body.appendChild(o)}
+ const sc=o.scrollTop;let body="";
+ if(ph.step=="corners"){const c=ph.corners,names=["oben links","oben rechts","unten rechts","unten links"];
+  body=`<p class="mu">Tippe nacheinander die vier Ecken der Seite an: ${c.length<4?"<b>"+names[c.length]+"</b>":"fertig"}.</p><div class="phw" id="phimg" onclick="phCorner(event)"><img src="${ph.url}" draggable="false">${c.map((p,i)=>`<div class="phk" style="left:${p[0]*100-1.2}%;top:${p[1]*100-.8}%;width:2.4%;height:1.6%"></div>`).join("")}</div><div class="row"><button class="g" onclick="ph.corners=[];phDraw()">Zurücksetzen</button><button class="g" onclick="phSkipWarp()">Ohne Entzerren weiter</button><button ${c.length<4?"disabled":""} onclick="phDoWarp()">Entzerren und lesen</button></div>`}
+ else if(ph.step=="busy")body=`<p class="mu">${e(ph.msg)}</p>`;
+ else{body=`<div class="phw" ondblclick="">${`<img src="${ph.url}" draggable="false">`}${ph.lines.map(l=>`<div class="phb ${l.sel?"on":""}" style="left:${l.x*100}%;top:${l.y*100}%;width:${l.w*100}%;height:${l.h*100}%" onclick="phTog(${l.i})" oncontextmenu="phSay(${l.i});return false" ontouchend="phDbl(${l.i})"><span>${l.i}${l.n?" → "+l.n:""}</span></div>`).join("")}${ph.form?ph.ticks.map(t=>{const f=ph.form.fields.find(q=>q.id==t.id);return f&&t.sel?`<div class="phk" style="left:${f.x*100}%;top:${f.y*100}%;width:${f.w*100}%;height:${f.h*100}%"></div>`:""}).join(""):""}</div>
+  <p class="mu">Rechtsklick (PC) oder Doppeltipp (Handy) auf eine Zeile: Zielnummer ansagen.</p>
+  ${ph.lines.map(l=>`<div class="phr"><input type="checkbox" ${l.sel?"checked":""} onchange="phTog(${l.i})"><b>${l.i}</b><input class="pht" value="${e(l.text)}" oninput="ph.lines[${l.i-1}].text=this.value" onkeydown="if(event.key=='Enter')this.blur()"><span class="mu">→ Nr.</span><input class="phn" type="number" min="1" value="${l.n}" onchange="phNum(${l.i},this.value)" onkeydown="if(event.key=='Enter')this.blur()"><span class="mu" id="phl${l.i}">${e(phLabel(l.n))}</span><button class="g" onclick="phSay(${l.i})">🎤</button></div>`).join("")}
+  ${ph.ticks.length?`<b>Erkannte Haken</b>`+ph.ticks.map((t,k)=>`<div class="phr"><input type="checkbox" ${t.sel?"checked":""} onchange="ph.ticks[${k}].sel=this.checked;phDraw()"><span>Kästchen ${t.n}${t.label?" – "+e(t.label):""}</span></div>`).join(""):""}
+  <div class="row" style="margin-top:8px"><button onclick="phApplyNow()">Ausgewählte übernehmen</button><button class="g" onclick="phClose()">Abbrechen</button></div>`}
+ o.innerHTML=`<div class="phc"><div class="row"><b style="flex:1">${e(ph.title)}</b><button class="g" onclick="phClose()">Schließen</button></div>${ph.msg&&ph.step!="busy"?`<p class="wzm">${e(ph.msg)}</p>`:""}${body}</div>`;o.scrollTop=sc}
+function phCorner(ev){if(ph.corners.length>=4)return;const b=ev.currentTarget.getBoundingClientRect();ph.corners.push([(ev.clientX-b.left)/b.width,(ev.clientY-b.top)/b.height]);phDraw()}
+async function phDoWarp(){try{ph.step="busy";ph.msg="Entzerre Foto …";phDraw();const t=await wzImgLoad(ph.form.tpl),W=1400,H=Math.round(W*t.naturalHeight/t.naturalWidth);ph.url=await phWarp(ph.orig,ph.corners,W,H);await phRunOcr()}catch(x){ph.step="corners";ph.msg="Entzerren fehlgeschlagen: "+x.message;phDraw()}}
+async function phSkipWarp(){await phRunOcr()}
+function phTog(i){const l=ph.lines[i-1];if(!l)return;l.sel=!l.sel;phDraw()}
+function phNum(i,v){const l=ph.lines[i-1];if(!l)return;l.n=v?+v:"";l.sel=!!l.n;const lb=document.getElementById("phl"+i);if(lb){lb.textContent=phLabel(l.n);const row=lb.closest(".phr"),c=row&&row.querySelector("input[type=checkbox]");if(c)c.checked=l.sel}const bx=document.querySelectorAll("#phv .phb")[i-1];if(bx){bx.classList.toggle("on",l.sel);const sp=bx.querySelector("span");if(sp)sp.textContent=i+(l.n?" → "+l.n:"")}}
+let phT1=null;function phDbl(i){const n=Date.now();if(phT1&&phT1.i==i&&n-phT1.t<380){phT1=null;phSay(i)}else phT1={i,t:n}}
+function phSay(i){const SR=wzSR();if(!SR){ph.msg="Diktat wird von diesem Browser nicht unterstützt.";return phDraw()}const r=new SR();r.lang="de-DE";r.continuous=false;r.interimResults=false;ph.msg="Sag die Nummer des Zielfelds für Zeile "+i+" …";phDraw();
+ r.onresult=ev=>{const t=ev.results[0][0].transcript,p=wzParse(t,ph.opts.map(o=>({id:"o"+o.n,n:o.n,label:o.label,type:"text"})),null);if(p.f){const l=ph.lines[i-1];l.n=p.f.n;l.sel=true;ph.msg="Zeile "+i+" → Feld "+p.f.n}else ph.msg="Nummer nicht verstanden: „"+t+"“";phDraw()};r.onerror=()=>{ph.msg="Diktat nicht möglich";phDraw()};try{r.start()}catch(x){}}
+function phApplyNow(){const rows=ph.lines.filter(l=>l.sel&&l.n&&l.text.trim()).map(l=>({n:+l.n,text:l.text.trim()})),ticks=ph.ticks.filter(t=>t.sel);const cb=ph.apply;phClose();cb(rows,ticks)}
+
+/* ===== V25: Einstellungen (app_settings), Terminarten ===== */
+const SETK="pp_set";let SETV={};try{SETV=JSON.parse(localStorage.getItem(SETK)||"{}")}catch(x){}
+const ST=(k,d)=>SETV[k]!==undefined&&SETV[k]!==null?SETV[k]:d;
+const isAdm=()=>{const m=me();return !!m&&m.role=="admin"};
+const LP=()=>Math.max(500,Math.min(3000,Math.round((+ST("lp",1.2)||1.2)*1000)));
+const K0=[{id:"urgent",name:"Dringend",color:"#d62020",open:false},{id:"week",name:"Diese Woche",color:"#8b6b43",open:true},{id:"meds",name:"Medikamentenabgabe",color:"#e0a800",open:true}];
+const kinds=()=>{const k=ST("kinds",null);return Array.isArray(k)&&k.length?k:K0};
+const prioList=()=>[["","Normal (grün/Spaltenfarbe)"]].concat(kinds().map(k=>[k.id,k.name+" ("+(k.open?"Rahmen nur solange offen":"Rahmen immer")+")"]));
+async function setLoad(){try{if(!S.sess)return;await fresh();const r=await rq("/rest/v1/app_settings?select=key,value");if(!r.ok)return;const j=await r.json(),o={};j.forEach(x=>o[x.key]=x.value);if(JSON.stringify(o)!=JSON.stringify(SETV)){SETV=o;try{localStorage.setItem(SETK,JSON.stringify(o))}catch(x){}render(true)}}catch(x){}}
+async function setPut(k,v){SETV[k]=v;try{localStorage.setItem(SETK,JSON.stringify(SETV))}catch(x){}
+ try{await fresh();const r=await rq("/rest/v1/app_settings?on_conflict=key",{m:"POST",h:{Prefer:"resolution=merge-duplicates,return=minimal"},b:{key:k,value:v}});if(!r.ok)toast(r.status==404||r.status==400?"Datenbank-Update fehlt: SQL-Skript 10 ausführen":"Speichern fehlgeschlagen ("+r.status+")")}catch(x){toast("Offline – Einstellung nicht gespeichert")}}
+const _sync0=sync;sync=function(){setLoad();return _sync0.apply(this,arguments)};
+function stLP(v){const n=Math.max(.5,Math.min(3,parseFloat(String(v).replace(",","."))||1.2));setPut("lp",n);render()}
+function stAuto(v){setPut("auto",!!v);try{localStorage.setItem(CFGK,JSON.stringify(Object.assign(cfg(),{auto:!!v})))}catch(x){}render()}
+function kSave(a){setPut("kinds",a);render()}
+function kSet(i,f,v){const a=JSON.parse(JSON.stringify(kinds()));if(f=="name"){v=String(v).trim();if(!v)return render()}a[i][f]=v;kSave(a)}
+function kAdd(){const n=($("kn")||{}).value;if(!n||!n.trim())return toast("Bitte einen Namen eingeben");const a=JSON.parse(JSON.stringify(kinds()));a.push({id:"k"+Date.now().toString(36),name:n.trim(),color:"#7a3fb0",open:false});kSave(a)}
+function kDel(i){const a=JSON.parse(JSON.stringify(kinds())),k=a[i],n=live("a").filter(x=>x.prio==k.id).length;if(!confirm("Terminart „"+k.name+"“ entfernen?"+(n?"\n"+n+" Termine haben diese Art und erscheinen danach wie „Normal“ (die Termine selbst bleiben erhalten).":"")))return;a.splice(i,1);kSave(a)}
+const stSec=(t,b)=>`<div class="card"><h2>${t}</h2>${b}</div>`;
+const stSub={g:"Allgemein",t:"TFA-Konten",n:"Benachrichtigungen"};let stTab="g";
+function vS(){if(!isAdm())return `<div class="card"><p class="mu">Nur für den Administrator.</p></div>`;
+ const nav=`<nav>${Object.keys(stSub).map(k=>`<button class="${k==stTab?"on":""}" onclick="stTab='${k}';render()">${stSub[k]}</button>`).join("")}</nav>`;
+ if(stTab=="t"&&typeof vStT=="function")return nav+vStT();
+ if(stTab=="n"&&typeof vStN=="function")return nav+vStN();
+ return nav+stSec("Auswertung",`<label class="row" style="gap:8px"><input type="checkbox" ${autoP()?"checked":""} onchange="stAuto(this.checked)"> Pausen unter 30 Minuten automatisch auf 30 Minuten verlängern</label><p class="mu">Gilt für alle Geräte.</p>`)
+ +stSec("Bedienung",`<label>Dauer des langen Drucks (Sekunden, 0,5 bis 3)<input type="number" step="0.1" min="0.5" max="3" value="${(+ST("lp",1.2)).toFixed(1)}" onchange="stLP(this.value)" onkeydown="if(event.key=='Enter')this.blur()" style="max-width:120px"></label><p class="mu">Gilt für den Erledigt-Haken und für Dienst/Ruf. Am Handy gilt der neue Wert nach dem nächsten Abgleich.</p>`)
+ +stSec("Terminarten",`${kinds().map((k,i)=>`<div class="row" style="align-items:center;margin:6px 0"><input value="${e(k.name)}" onchange="kSet(${i},'name',this.value)" onkeydown="if(event.key=='Enter')this.blur()" style="flex:1;min-width:140px"><input type="color" value="${e(k.color)}" onchange="kSet(${i},'color',this.value)" style="width:48px;padding:0"><label class="mu"><input type="checkbox" ${k.open?"checked":""} onchange="kSet(${i},'open',this.checked)"> nur solange offen</label><button class="g" onclick="kDel(${i})">Entfernen</button></div>`).join("")}<div class="row" style="margin-top:8px"><input id="kn" placeholder="Neue Terminart" onkeydown="if(event.key=='Enter')kAdd()" style="flex:1"><button onclick="kAdd()">Hinzufügen</button></div><p class="mu">Der Rahmen eines Termins nimmt die Farbe der Art an. „Nur solange offen“: nach dem Zuweisen an eine Tierärztin gilt wieder ihre Spaltenfarbe.</p>`)}
+
+/* ===== V25-B: TFA, Auswertung Tag, Handbuch, Wörterbuch, Zettel, Push ===== */
+const isTfa=p=>!!p&&p.tfa===true;
+const tfaList=()=>S.prof.filter(p=>p.tfa&&p.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
+const tfaMail=n=>String(n).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,".").replace(/^\.|\.$/g,"")+"@tfa.praxisplaner.de";
+const tfaPw=p=>"Pp-"+String(p).trim()+"-tfa";
+let tfaT=null,tfaL=null,tw=null,tfaBusy=0;
+const tfaOpen=id=>S.t.find(x=>x.user_id==id&&!x.ended_at&&!x.deleted);
+function tfaBar(){const m=me();if(!m||(m.role!="praxis"&&m.role!="admin")||tab!="a")return"";const L=tfaList();if(!L.length)return"";
+ return `<div class="card tfab"><div class="mu" style="margin-bottom:4px">Arbeitszeit TFA: einmal tippen = Kommen/Gehen, zweimal tippen = PIN und eigene Ansicht</div><div class="row">${L.map(p=>{const o=tfaOpen(p.id);return `<button class="tfa ${o?"in":""}" onclick="tfaClick('${p.id}')" style="${o?"background:#d62020;color:#fff":"background:#2f6b4f;color:#fff"}">${e(p.name.split(" ")[0])}${o?`<br><small>seit ${tm(o.started_at)}</small>`:""}</button>`}).join("")}</div></div>`}
+function tfaClick(id){const n=Date.now();clearTimeout(tfaT);
+ if(tfaL&&tfaL.id==id&&n-tfaL.t<450){tfaL=null;tw={id,pin:"",ok:false,err:""};render();setTimeout(()=>{const x=$("twp");if(x)x.focus()},60);return}
+ tfaL={id,t:n};tfaT=setTimeout(()=>{tfaL=null;tfaStamp(id)},450)}
+function tfaStamp(id){const o=tfaOpen(id),n=new Date().toISOString();if(o){o.ended_at=n;mark(o)}else S.t.push({id:uid(),user_id:id,started_at:n,ended_at:null,deleted:false,_n:1});save();render();sync();toast(nm(id)+(o?" ist gegangen":" ist da"))}
+async function twGo(){const p=S.prof.find(x=>x.id==tw.id),v=($("twp")||{}).value||"";if(!v)return;tw.err="Prüfe …";render();
+ try{const r=await auth("password",{email:p.login_email||tfaMail(p.name),password:tfaPw(v)});if(r.ok){tw.ok=true;tw.err=""}else tw.err=r.status<500?"PIN falsch":"Serverfehler"}catch(x){tw.err="Keine Verbindung – die PIN kann nur online geprüft werden"}render()}
+function twClose(){tw=null;render()}
+function twVac(){const a=$("twa").value,b=$("twb").value;if(!a||!b||b<a)return toast("Zeitraum prüfen");
+ S.v.push({id:uid(),user_id:tw.id,from_date:a,to_date:b,note:($("twn").value||"").trim(),status:"open",kind:"urlaub",deleted:false,_n:1});save();render();sync();toast("Urlaub beantragt – Thomas Uhlig entscheidet.")}
+function tfaModal(){if(!tw)return"";const p=S.prof.find(x=>x.id==tw.id);if(!p)return"";
+ if(!tw.ok)return `<div class="mo" onclick="if(event.target==this)twClose()"><div class="card mc"><h2>${e(p.name)}</h2><p class="mu">Bitte PIN eingeben.</p><input id="twp" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" onkeydown="if(event.key=='Enter')twGo()"><p class="er">${e(tw.err)}</p><div class="row"><button onclick="twGo()">OK</button><button class="g" onclick="twClose()">Abbrechen</button></div></div></div>`;
+ const t=today(),days=[...Array(14)].map((_,i)=>addD(t,i)),vs=live("v").filter(x=>x.user_id==p.id&&x.to_date>=t).sort((a,b)=>a.from_date.localeCompare(b.from_date));
+ return `<div class="mo" onclick="if(event.target==this)twClose()"><div class="card mc"><h2>${e(p.name)}</h2><b>Dienst (nächste 14 Tage)</b>${days.map(d=>`<div class="item"><span>${WD[isoWd(d)-1]} ${fd(d)}</span><span>${(dutyTxt(duty(p.id,d))||"–")}</span></div>`).join("")}
+ <b style="display:block;margin-top:10px">Urlaub</b>${vs.map(v=>`<div class="item"><span>${fd(v.from_date)} – ${fd(v.to_date)}</span><span>${v.status=="approved"?"genehmigt":v.status=="rejected"?"abgelehnt":"beantragt"}</span></div>`).join("")||`<p class="mu">Kein Urlaub eingetragen.</p>`}
+ <label>Urlaub beantragen von<input id="twa" type="date"></label><label>bis<input id="twb" type="date"></label><input id="twn" placeholder="Bemerkung (optional)"><div class="row"><button onclick="twVac()">Beantragen</button><button class="g" onclick="twClose()">Schließen</button></div></div></div>`}
+/* Einstellungen: TFA-Konten */
+async function tfaCall(b){await fresh();const r=await fetch(SB+"/functions/v1/tfa-admin",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Authorization:"Bearer "+S.sess.access_token},body:JSON.stringify(b)});let j={};try{j=await r.json()}catch(x){}return{ok:r.ok,j,status:r.status}}
+async function tfaReload(){const pr=await rq("/rest/v1/profiles?select=*");if(pr.ok){S.prof=await pr.json();save()}render()}
+async function tfaCreate(){if(tfaBusy)return;const n=($("tfn").value||"").trim(),p=($("tfp").value||"").trim();
+ if(n.length<2)return toast("Bitte einen Namen eingeben");if(!/^\d{4,8}$/.test(p))return toast("PIN: 4 bis 8 Ziffern");if(tfaList().length>=10)return toast("Höchstens 10 Konten");
+ if(S.prof.some(x=>x.name.toLowerCase()==n.toLowerCase()))return toast("Diesen Namen gibt es schon");
+ tfaBusy=1;toast("Lege Konto an …");let r;try{r=await tfaCall({action:"create",name:n,pin:p})}catch(x){tfaBusy=0;return toast("Keine Verbindung")}tfaBusy=0;
+ if(r.status==404)return toast("Die Serverfunktion „tfa-admin“ fehlt noch (Anleitung Schritt 3)");
+ if(!r.ok)return toast("Nicht angelegt: "+(r.j.error||r.status));toast(n+" angelegt");await tfaReload()}
+async function tfaPin(id){const p=prompt("Neue PIN (4 bis 8 Ziffern):");if(p==null)return;if(!/^\d{4,8}$/.test(p.trim()))return toast("PIN: 4 bis 8 Ziffern");const r=await tfaCall({action:"pin",id,pin:p.trim()});toast(r.ok?"PIN geändert":"Nicht geändert: "+(r.j.error||r.status))}
+async function tfaHide(id,v){const r=await rq("/rest/v1/profiles?id=eq."+id,{m:"PATCH",h:{Prefer:"return=minimal"},b:{active:v}});if(!r.ok)return toast("Nicht möglich ("+r.status+") – SQL-Skript 10 ausgeführt?");await tfaReload()}
+function vStT(){const A=S.prof.filter(p=>p.tfa),act=A.filter(p=>p.active!==false),hid=A.filter(p=>p.active===false);
+ return stSec("TFA-Konten ("+act.length+" von höchstens 10)",`<p class="mu">Jedes Konto meldet sich mit dem Namen und der PIN an. Arbeitszeiten, Dienst und Urlaub laufen wie bei den Mitarbeiterinnen, aber ohne Termine und Offen. „Ausblenden“ löscht nichts: die Arbeitszeiten bleiben erhalten.</p>`+
+ act.map(p=>`<div class="row" style="align-items:center;margin:6px 0"><b style="flex:1">${e(p.name)}</b><button class="g" onclick="tfaPin('${p.id}')">PIN ändern</button><button class="g" onclick="if(confirm('${e(p.name)} ausblenden? Die Arbeitszeiten bleiben erhalten.'))tfaHide('${p.id}',false)">Ausblenden</button></div>`).join("")+
+ `<div class="row" style="margin-top:10px"><input id="tfn" placeholder="Name, z. B. Anna Beispiel" style="flex:2;min-width:150px"><input id="tfp" type="tel" inputmode="numeric" placeholder="Vorläufige PIN" style="flex:1;min-width:110px"><button onclick="tfaCreate()">Konto anlegen</button></div>`)+
+ (hid.length?stSec("Ausgeblendet",hid.map(p=>`<div class="row" style="align-items:center;margin:6px 0"><span style="flex:1">${e(p.name)}</span><button class="g" onclick="tfaHide('${p.id}',true)">Wieder einblenden</button></div>`).join("")):"")}
+/* Auswertung: Tagesansicht */
+let ev="p",edy="";
+const evD=()=>edy||today();
+function evShift(n){if(ev=="d"){edy=addD(evD(),n);render()}else{const P=vets(1).filter(p=>p.id),i=P.findIndex(p=>p.id==tp),q=P[(i+n+P.length)%P.length];if(q){tp=q.id;render()}}}
+function stripDay(){const d=evD(),auto=autoP(),now=Date.now(),P=vets(1).filter(p=>p.id),m=d.slice(0,7),ds=dayMs(d);
+ const R=P.map(p=>({p,r:dayRows(p.id,m,auto).find(x=>x.d==d)})).filter(o=>o.r);
+ let t0=6,t1=20;R.forEach(o=>o.r.es.forEach(q=>{t0=Math.min(t0,Math.floor((q.s-ds)/36e5));t1=Math.max(t1,Math.min(24,Math.ceil(((q.e==null?now:q.e)-ds)/36e5)))}));t0=Math.max(0,t0);if(t1<=t0)t1=t0+1;const n=t1-t0,span=n*60;
+ const ruler=[...Array(n+1)].map((_,i)=>n<=14||i%2==0?`<span style="left:${i*100/n}%${i==n?";transform:translateX(-100%)":""}">${p2((t0+i)%24)}</span>`:"").join("");
+ const rows=R.map(o=>{const r=o.r;let sum=0,bars="",gaps="";
+  r.es.forEach((q,i)=>{const sm=(q.s-ds)/6e4,em=((q.e==null?now:q.e)-ds)/6e4;sum+=(q.e==null?now:q.e)-q.s;const L=Math.max(sm,t0*60),Rr=Math.min(em,t1*60),done=q.e!=null,pe=i>0&&r.es[i-1].e!=null?(r.es[i-1].e-ds)/6e4:0,ns=i<r.es.length-1?(r.es[i+1].s-ds)/6e4:1440;
+   if(Rr>L)bars+=`<div class="zs${done?"":" run"}" data-zid="${q.x.id}" data-s="${sm}" data-e="${em}" data-lo="${pe}" data-hi="${ns}" data-pl="${(L-t0*60)*100/span}" data-pw="${(Rr-L)*100/span}" title="${tm(q.s)}–${done?tm(q.e):"jetzt"}" style="left:${(L-t0*60)*100/span}%;width:${(Rr-L)*100/span}%">${done?`<i class="ze l" data-ze="s"></i>`:""}${fm(Math.round(sm))}–${done?fm(Math.round(em)):"jetzt"}${done?`<i class="ze r" data-ze="e"></i>`:""}</div>`;
+   if(i>0&&q.gap!=null&&q.gap>=6e4){const pm_=(r.es[i-1].e-ds)/6e4,gm=Math.round(q.gap/6e4),sh=gm<30,lab=gm>=60?Math.floor(gm/60)+":"+p2(gm%60):String(gm);gaps+=`<div class="zg${sh?"":" ok"}" title="Pause ${gm} Min" style="left:${(pm_-t0*60)*100/span}%;width:${q.gap/6e4*100/span}%"><span>${lab}</span></div>`}});
+  return `<div class="zr zr3"><div class="zl"><b>${e(o.p.name.split(" ")[0])}</b><br><span class="mu">${hh(sum)} h</span></div><div class="zt" data-d="${r.d}" data-t0="${t0}" data-t1="${t1}" style="--zw:${100/n}%">${bars}${gaps}</div><div class="zp"></div></div>`}).join("");
+ const lst=P.map(p=>({p,E:live("t").filter(x=>x.user_id==p.id&&dk(Date.parse(x.started_at))==d).sort((a,b)=>a.started_at.localeCompare(b.started_at))})).filter(o=>o.E.length);
+ return `<div class="card"><h2>Arbeitszeiten am Tag</h2><div class="row" style="align-items:center"><button class="g" onclick="evShift(-1)">‹</button><input type="date" value="${d}" onchange="edy=this.value||edy;render()"><button class="g" onclick="evShift(1)">›</button><span class="mu">${WD[isoWd(d)-1]}${holName(d)?" · "+e(holName(d)):""}</span></div>`+
+  (R.length?`<div class="zwrap"><div class="zin"><div class="zr zr3"><div class="zl"></div><div class="zt zruler">${ruler}</div><div></div></div>${rows}</div></div>`:`<p class="mu">An diesem Tag gibt es keine Einträge.</p>`)+
+  `<details ${edOpen?"open":""} ontoggle="edOpen=this.open"><summary><b>Einträge dieses Tages bearbeiten</b></summary>${lst.map(o=>`<b>${e(o.p.name)}</b>`+o.E.map(x=>`<div class="trow"><input type="datetime-local" value="${loc(x.started_at)}" onchange="editT('${x.id}','s',this.value)"><input type="datetime-local" value="${x.ended_at?loc(x.ended_at):""}" onchange="editT('${x.id}','e',this.value)"><div class="item"><span class="mu">${x.ended_at?fh(Date.parse(x.ended_at)-Date.parse(x.started_at)):"läuft noch"}</span><button class="g" onclick="delT('${x.id}')">Löschen</button></div></div>`).join("")).join("")||`<p class="mu">Keine Einträge.</p>`}</details></div>`}
+const vE=()=>`<div class="card"><nav style="margin:0">${[["p","Person / Monat"],["d","Tag"]].map(x=>`<button class="${ev==x[0]?"on":""}" onclick="ev='${x[0]}';render()">${x[1]}</button>`).join("")}</nav><p class="mu" style="margin:6px 0 0">Wisch am Rand nach links/rechts: ${ev=="d"?"anderer Tag":"andere Person"}.</p></div>`+(ev=="d"?stripDay()+zqModal():vE0());
+let ew0=null;
+document.addEventListener("touchstart",x=>{const z=document.querySelector(".zwrap");ew0=x.touches.length==1?{x:x.touches[0].clientX,y:x.touches[0].clientY,t:Date.now(),tg:x.target,l:z?z.scrollLeft:0,m:z?z.scrollWidth-z.clientWidth:0}:null},{passive:true});
+document.addEventListener("touchend",x=>{const q=ew0;ew0=null;if(!q||tab!="e"||zd||zq||!x.changedTouches.length)return;if(q.tg&&q.tg.closest&&q.tg.closest("input,select,textarea,.mo,[data-zid],button"))return;
+ const c=x.changedTouches[0],dx=c.clientX-q.x,dy=c.clientY-q.y,z=document.querySelector(".zwrap"),l1=z?z.scrollLeft:0,sc=q.m>4,ok=!sc||(dx<0?(q.l>=q.m-3&&l1>=q.m-3):(q.l<=3&&l1<=3));
+ if(ok&&Date.now()-q.t<500&&Math.abs(dx)>=110&&Math.abs(dy)<Math.abs(dx)*.5){noClick=Date.now()+450;evShift(dx<0?1:-1)}},{passive:true});
+/* Termine: Wörterbuch für Medikamente/Diagnosen */
+const DK="pp_dict";let DICT={};try{DICT=JSON.parse(localStorage.getItem(DK)||"{}")}catch(x){}
+const dSave=()=>{try{localStorage.setItem(DK,JSON.stringify(DICT))}catch(x){}};
+async function dictLoad(){try{await fresh();const r=await rq("/rest/v1/dict_terms?select=term,cnt,last_used&limit=5000");if(!r.ok)return;(await r.json()).forEach(o=>{const k=o.term.toLowerCase(),c=DICT[k];if(!c||o.cnt>c.c)DICT[k]={t:o.term,c:o.cnt,l:Date.parse(o.last_used)||0}});dSave()}catch(x){}}
+const _sync1=sync;sync=function(){dictLoad();return _sync1.apply(this,arguments)};
+function dictLearn(txt){const W=String(txt||"").match(/[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß-]{3,}/g)||[],seen=new Set(),up=[];
+ W.forEach(w=>{const k=w.toLowerCase();if(seen.has(k))return;seen.add(k);const o=DICT[k]||(DICT[k]={t:w,c:0,l:0});o.c++;o.l=Date.now();up.push({term:o.t,cnt:o.c,last_used:new Date(o.l).toISOString()})});
+ if(!up.length)return;dSave();fresh().then(()=>rq("/rest/v1/dict_terms?on_conflict=term",{m:"POST",h:{Prefer:"resolution=merge-duplicates,return=minimal"},b:up})).catch(()=>{})}
+function lev(a,b){const m=a.length,n=b.length,d=[...Array(n+1).keys()];for(let i=1;i<=m;i++){let p=d[0];d[0]=i;for(let j=1;j<=n;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[n]}
+function dictFind(fr){const q=fr.toLowerCase().normalize("NFC");if(q.length<2)return[];const out=[];
+ Object.keys(DICT).forEach(k=>{const o=DICT[k];let s=99;if(k==q)return;if(k.startsWith(q))s=0;else{const L=q.length;if(L>=3){const d=lev(q,k.slice(0,L)),d2=lev(q,k.slice(0,L+1));const mx=L>=6?2:1;if(Math.min(d,d2)<=mx)s=1+Math.min(d,d2)}if(s==99&&L>=3&&k.includes(q))s=2.5}if(s<99)out.push({o,s})});
+ return out.sort((a,b)=>a.s-b.s||b.o.c-a.o.c||b.o.l-a.o.l).slice(0,6).map(x=>x.o)}
+let DG=[];
+function dsug(t){const box=$("dsug");if(!box)return;const v=t.value,pos=t.selectionStart==null?v.length:t.selectionStart,m=/[A-Za-zÄÖÜäöüß-]+$/.exec(v.slice(0,pos));if(!m){box.innerHTML="";DG=[];return}
+ DG=dictFind(m[0]);box.innerHTML=DG.map((x,i)=>`<div class="sg" onpointerdown="event.preventDefault()" onclick="dsugPick(${i})">${e(x.t)}</div>`).join("")}
+function dsugOff(){setTimeout(()=>{const b=$("dsug");if(b)b.innerHTML=""},180)}
+function dsugPick(i){const x=DG[i],t=$("at");if(!x||!t)return;const v=t.value,pos=t.selectionStart==null?v.length:t.selectionStart,m=/[A-Za-zÄÖÜäöüß-]+$/.exec(v.slice(0,pos));if(!m)return;
+ t.value=v.slice(0,pos-m[0].length)+x.t+" "+v.slice(pos);const np=pos-m[0].length+x.t.length+1;try{t.setSelectionRange(np,np)}catch(z){}grow(t);DG=[];const b=$("dsug");if(b)b.innerHTML="";drSave()}
+/* Notizzettel fotografieren */
+let zetPh="";
+function zetOpen(){const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;
+  try{const url=await wzShrink(await wzRead(f),2000);phOpen({mode:"lines",url,title:"Notizzettel auslesen",opts:[{n:1,label:"Kunde"},{n:2,label:"Telefon"},{n:3,label:"Ort"},{n:4,label:"Anlass"}],apply:rows=>zetApply(rows,url)})}catch(x){toast("Foto: "+x.message)}};inp.click()}
+async function zetApply(rows,url){const put=(id,txt,app)=>{const x=$(id);if(!x||!txt)return;x.value=app&&x.value.trim()?x.value.trim()+" "+txt:txt;if(x.tagName=="TEXTAREA")grow(x)},by=n=>rows.filter(r=>r.n==n).map(r=>r.text).join(" ");
+ put("ak",by(1),false);put("ap",by(2).replace(/[^\d+\/ ()-]/g,"").trim(),false);put("ao",by(3),true);put("at",by(4),true);drSave();
+ if(confirm("Das Foto zusätzlich am Termin speichern (Kamera-Symbol im Termin)?")){try{zetPh=await wzShrink(url,900,.6)}catch(x){zetPh=url}toast("Foto wird beim Speichern am Termin abgelegt")}}
+function zetView(id){const a=S.a.find(x=>x.id==id);if(!a||!a.photo)return;const o=document.createElement("div");o.className="phv";o.onclick=()=>o.remove();o.innerHTML=`<div class="phc"><div class="row"><b style="flex:1">${e(a.customer)}</b><button class="g">Schließen</button></div><img src="${a.photo}" style="width:100%;height:auto"></div>`;document.body.appendChild(o);phCss()}
+function zetDel(id){const a=S.a.find(x=>x.id==id);if(!a)return;a.photo=null;mark(a);save();render();sync()}
+/* Konto: Benachrichtigungen auf diesem Gerät */
+const b64u=s=>{const p="=".repeat((4-s.length%4)%4),b=(s+p).replace(/-/g,"+").replace(/_/g,"/"),r=atob(b);return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+async function pushEnable(){if(!("serviceWorker"in navigator)||!("PushManager"in window)||!window.Notification)return toast("Hier nicht möglich. iPhone: erst die App zum Home-Bildschirm hinzufügen und von dort öffnen.");
+ const key=ST("vapid","");if(!key)return toast("Der Administrator muss zuerst den Schlüssel eintragen (Einstellungen → Benachrichtigungen).");
+ const p=await Notification.requestPermission();if(p!="granted")return toast("Benachrichtigungen wurden nicht erlaubt");
+ try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+  const j=sub.toJSON();await fresh();const r=await rq("/rest/v1/push_subs?on_conflict=endpoint",{m:"POST",h:{Prefer:"resolution=merge-duplicates,return=minimal"},b:{endpoint:j.endpoint,user_id:S.sess.user.id,p256dh:j.keys.p256dh,auth:j.keys.auth}});
+  toast(r.ok?"Benachrichtigungen sind auf diesem Gerät eingeschaltet":"Speichern fehlgeschlagen ("+r.status+")")}catch(x){toast("Nicht möglich: "+(x.message||x))}}
+async function pushOff(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){const ep=sub.endpoint;await sub.unsubscribe();await fresh();await rq("/rest/v1/push_subs?endpoint=eq."+encodeURIComponent(ep),{m:"DELETE"})}toast("Auf diesem Gerät ausgeschaltet")}catch(x){toast("Nicht möglich")}}
+const vC=()=>vC0()+(me()&&me().role!="praxis"&&!isTfa(me())?`<div class="card"><h2>Benachrichtigungen</h2><p class="mu">Meldung auf dieses Gerät bei neuen oder geänderten Terminen. Welche Meldungen du bekommst, stellt Thomas Uhlig ein. Auf dem iPhone muss die App am Home-Bildschirm liegen.</p><div class="row"><button onclick="pushEnable()">Auf diesem Gerät einschalten</button><button class="g" onclick="pushOff()">Ausschalten</button></div></div>`:"");
+function pushSet(uid,f,v){const o=JSON.parse(JSON.stringify(ST("push",{})||{}));o[uid]=Object.assign({own:false,open:false},o[uid]||{});o[uid][f]=!!v;setPut("push",o);render()}
+function vStN(){const P=S.prof.filter(p=>p.id&&p.role!="praxis"&&!p.tfa),pf=ST("push",{})||{};
+ return stSec("Wer bekommt welche Meldung?",`<p class="mu">Jede Person muss die Meldungen zusätzlich in ihrem Konto auf ihrem Gerät einschalten.</p><table class="stt"><tr><th></th><th>Eigene Termine</th><th>Offen</th></tr>${P.map(p=>`<tr><td>${e(p.name)}</td><td><input type="checkbox" ${(pf[p.id]||{}).own?"checked":""} onchange="pushSet('${p.id}','own',this.checked)"></td><td><input type="checkbox" ${(pf[p.id]||{}).open?"checked":""} onchange="pushSet('${p.id}','open',this.checked)"></td></tr>`).join("")}</table>`)+
+ stSec("Schlüssel (einmalig)",`<label>Öffentlicher VAPID-Schlüssel<input value="${e(ST("vapid",""))}" onchange="setPut('vapid',this.value.trim());render()" placeholder="aus Schritt 5 der Anleitung"></label>`)}
+/* Handbuch */
+const HB={
+ admin:[["Termine",["Tippe auf einen freien Platz: neuer Termin. Tippe auf einen Termin: ändern.","Lange drücken (Dauer in Einstellungen) und ziehen: verschieben, auch zu einer anderen Person. Rand ziehen: Dauer ändern.","Wisch am Rand nach links/rechts: anderer Tag.","Kunde und Anlass: Vorschläge erscheinen beim Tippen oder Diktieren. „Anlass“ lernt Medikamente und Diagnosen aus deinen Eingaben, auch mit kleinen Tippfehlern.","📷 Notizzettel: Foto machen, Zeilen antippen, Zielnummer eintragen (1 Kunde, 2 Telefon, 3 Ort, 4 Anlass). Das Foto kann am Termin bleiben (Kamera-Symbol).","Farbiger Rahmen = Terminart (Einstellungen). Der Haken macht einen Termin erledigt."]],
+  ["Offen",["Termine ohne Zuständige. Tippe: ändern und zuteilen.","Die Ansicht merkt sich Woche, Monat und Scroll-Position, auch nach dem Speichern."]],
+  ["Dienst-Urlaub",["Tippe auf einen Tag einer Person: Dienst, Ruf, Urlaub oder Ausgleichstag für diesen Tag. Der Grundplan bleibt.","Urlaubsanträge entscheidest du hier."]],
+  ["Auswertung",["Person / Monat: eine Person, alle Tage. Balken ziehen ändert die Zeit; Wisch am Rand wechselt die Person.","Tag: alle Mitarbeiterinnen untereinander; Pfeile oder Wisch am Rand wechseln den Tag.","TFA-Konten erscheinen automatisch."]],
+  ["Werkzeuge",["Formular laden (PDF oder Bild): Felder werden vorgeschlagen. „Durchnummerieren“ zählt alle Felder.","Ausfüllen: ins Feld tippen und schreiben, Enter = nächstes Feld. Rechtsklick (PC) oder Doppeltipp (Handy): diktieren. Sage „nächster Punkt“, „zehntens“ oder „Haken“.","„Foto übernehmen“ liest Text aus Fotos (nur auf dem Gerät). Handschrift ist unsicher: alles prüfen.","„Standards speichern“: Praxisdaten gelten dann in allen Vorlagen. Unterschriften werden nie gespeichert."]],
+  ["Einstellungen",["Allgemein: Pausenautomatik, Dauer des langen Drucks, Terminarten.","TFA-Konten: anlegen, PIN ändern, ausblenden.","Benachrichtigungen: wer welche Meldung bekommt."]]],
+ praxis:[["Termine",["Tippe auf einen freien Platz: neuer Termin. Tippe auf einen Termin: ändern.","Lange drücken und ziehen: verschieben. Wisch am Rand: anderer Tag.","Beim Anlass erscheinen Vorschläge für Medikamente und Diagnosen.","📷 Notizzettel fotografieren übernimmt Kunde, Telefon, Ort und Anlass."]],
+  ["TFA kommen und gehen",["Oben stehen die Namen der TFA. Einmal tippen: Kommen (rot). Nochmal tippen: Gehen (grün).","Zweimal schnell tippen: PIN eingeben. Dann siehst du den Dienst und kannst Urlaub beantragen."]],
+  ["Werkzeuge",["Formulare ausfüllen wie bei Thomas Uhlig. Unterschrift immer selbst."]]],
+ staff:[["Termine",["Du siehst deine Termine und offene Termine. Tippe zum Ändern, lange drücken und ziehen zum Verschieben.","Beim Anlass erscheinen Vorschläge für Medikamente und Diagnosen."]],
+  ["Offen",["Offene Termine kannst du dir selbst zuweisen. Die Ansicht merkt sich ihre Position."]],
+  ["Zeit",["Oben „Kommen“ und „Gehen“. Nachträglich ändert nur Thomas Uhlig."]],
+  ["Dienst-Urlaub",["Dein Dienst und Urlaub. Urlaub beantragst du hier."]],
+  ["Benachrichtigungen",["Im Konto „Auf diesem Gerät einschalten“. iPhone: App zum Home-Bildschirm hinzufügen."]],
+  ["Werkzeuge",["Formulare ausfüllen. Unterschrift immer selbst."]]],
+ tfa:[["Zeit",["Oben „Kommen“ und „Gehen“. Meistens stempelst du über das Praxis-Konto."]],["Dienst-Urlaub",["Dein Dienst und Urlaub. Urlaub beantragst du hier, Thomas Uhlig entscheidet."]]]};
+function vH(){const m=me(),k=m.tfa?"tfa":m.role=="admin"?"admin":m.role=="praxis"?"praxis":"staff";
+ return `<div class="card"><h2>Handbuch</h2><p class="mu">${k=="admin"?"Für Thomas Uhlig":k=="praxis"?"Für das Praxis-Konto":k=="tfa"?"Für TFA":"Für Tierärztinnen und Mitarbeiterinnen"}</p>${HB[k].map((s,i)=>`<details ${i==0?"open":""}><summary><b>${e(s[0])}</b></summary><ul>${s[1].map(t=>`<li>${e(t)}</li>`).join("")}</ul></details>`).join("")}</div>`}
+
+const vA=()=>tfaBar()+vA0()+tfaModal();
 
 render();sync();drRestore();
 addEventListener("online",sync);addEventListener("offline",()=>{st="offline";render()});
